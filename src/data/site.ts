@@ -13,13 +13,18 @@ export type Product = {
   dimensions: string;
   shipping: string;
   image: string;
-  placeholderPrompt: string;
+  assetPrompt: string;
   tone: string;
 };
 
 export type FaqItem = {
   question: string;
   answer: string;
+};
+
+export type CollectorHighlight = {
+  title: string;
+  body: string;
 };
 
 export const navigation: NavLink[] = [
@@ -39,7 +44,7 @@ export const siteConfig = {
   shippingRegion: "Australia",
   currency: "AUD",
   supportEmail: "support@cardsurvive.com.au",
-  supportPhone: "[PLACEHOLDER: add support phone]",
+  supportChannel: "Email-only support at launch",
   responseTime: "Replies within 1 business day",
 };
 
@@ -76,10 +81,10 @@ export const products: Product[] = [
       "Anti-glare crystal clear front",
       "Scratch resistant everyday handling",
     ],
-    dimensions: "[PLACEHOLDER: add external dimensions and weight]",
-    shipping: "Ships across Australia in v1",
+    dimensions: "Sized for standard PSA slabs with fit guidance available on request.",
+    shipping: "Australia-wide shipping at launch",
     image: "/cardsurvive-psa-product.png",
-    placeholderPrompt:
+    assetPrompt:
       "Replace with a front-on studio render of the PSA protector in clear acrylic with soft shadow and high-end reflections.",
     tone: "rgba(91, 130, 184, 0.44)",
   },
@@ -96,10 +101,10 @@ export const products: Product[] = [
       "Stackable edge geometry",
       "Premium clear display finish",
     ],
-    dimensions: "[PLACEHOLDER: add external dimensions and weight]",
-    shipping: "Ships across Australia in v1",
+    dimensions: "Tuned for the deeper BGS slab profile with fit guidance available on request.",
+    shipping: "Australia-wide shipping at launch",
     image: "/cardsurvive-beckett-product.png",
-    placeholderPrompt:
+    assetPrompt:
       "Replace with a three-quarter product render of the Beckett protector highlighting depth, edge thickness, and clear finish.",
     tone: "rgba(205, 170, 88, 0.36)",
   },
@@ -116,33 +121,30 @@ export const products: Product[] = [
       "Scratch-resistant finish",
       "Designed for display and storage setups",
     ],
-    dimensions: "[PLACEHOLDER: add external dimensions and weight]",
-    shipping: "Ships across Australia in v1",
+    dimensions: "Built for TAG and CGC slabs with shared-format fit guidance available on request.",
+    shipping: "Australia-wide shipping at launch",
     image: "/cardsurvive-tag-product.png",
-    placeholderPrompt:
+    assetPrompt:
       "Replace with a lifestyle render of the TAG and CGC protector lineup arranged on a neutral premium shelf setup.",
     tone: "rgba(106, 138, 183, 0.36)",
   },
 ];
 
-export const reviewPlaceholders = [
+export const collectorHighlights: CollectorHighlight[] = [
   {
-    author: "Mark T",
-    role: "Long-time Collector",
-    quote:
-      "I've tried just about every slab protector out there, and CardSurvive is the first one that actually feels premium. The fit is snug without stressing the slab, and the clarity is unreal. These are now standard for my higher-end cards.",
+    title: "Protection without unnecessary bulk",
+    body:
+      "CardSurvive is positioned around secure day-to-day handling while keeping the slab clean, readable, and display-friendly.",
   },
   {
-    author: "Jason R",
-    role: "Hobby Seller",
-    quote:
-      "As someone who buys and sells graded cards regularly, presentation and protection matter. CardSurvive does both. Customers notice the difference immediately, and I feel confident shipping expensive slabs knowing they're properly protected.",
+    title: "Built for collectors who display their cards",
+    body:
+      "The finish and fit are tuned for shelves, desks, cases, and everyday collection handling rather than generic storage-only use.",
   },
   {
-    author: "Daniel S",
-    role: "TCG Collector",
-    quote:
-      "You can tell these were designed by people who actually understand graded cards. No rattling, no clouding, no cheap feel. I trust CardSurvive with my PSA and Beckett cards without hesitation.",
+    title: "Simple support before and after ordering",
+    body:
+      "Fit questions, order support, and wholesale enquiries can all be handled through the contact page without forcing buyers through guesswork.",
   },
 ];
 

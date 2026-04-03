@@ -31,6 +31,11 @@ npm install
 ```bash
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 STRIPE_SECRET_KEY=your_stripe_secret_key
+RESEND_API_KEY=your_resend_api_key
+CONTACT_FROM_EMAIL=CardSurvive <contact@yourdomain.com>
+CONTACT_TO_EMAIL=support@yourdomain.com
+NEWSLETTER_FROM_EMAIL=CardSurvive <newsletter@yourdomain.com>
+NEWSLETTER_TO_EMAIL=support@yourdomain.com
 ```
 
 3. Start the dev server:
@@ -39,11 +44,26 @@ STRIPE_SECRET_KEY=your_stripe_secret_key
 npm run dev
 ```
 
+If a previous CardSurvive Next dev process is still hanging around, stop it and restart cleanly:
+
+```bash
+npm run dev:stop
+npm run dev:restart
+```
+
 4. Create a production build:
 
 ```bash
 npm run build
 ```
+
+## Local dev recovery
+
+This repo includes a small recovery script for the case where `npm run dev` fails because an earlier CardSurvive `next dev` process or lock file is still present.
+
+- `npm run dev:stop` stops matching CardSurvive Next dev processes and clears the local `.next/dev/lock` file.
+- `npm run dev:restart` runs the stop step, clears `.next`, and starts the dev server again.
+- If port `3000` is already being used by another app, Next.js will automatically fall back to the next available port (for example `3001`).
 
 ## Content editing
 
@@ -58,3 +78,21 @@ The site intentionally uses placeholder prompts instead of fabricated testimonia
 ## Stripe setup
 
 The checkout button will work once `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_SITE_URL` are configured. Without those variables, the checkout page fails gracefully with a setup message instead of a broken redirect.
+
+## Contact delivery setup
+
+The contact form posts to `POST /api/contact` and sends email through Resend when these variables are set:
+
+- `RESEND_API_KEY`
+- `CONTACT_FROM_EMAIL`
+- `CONTACT_TO_EMAIL`
+
+## Newsletter delivery setup
+
+The newsletter form posts to `POST /api/newsletter` and uses the same shared backend modules with these variables:
+
+- `RESEND_API_KEY`
+- `NEWSLETTER_FROM_EMAIL`
+- `NEWSLETTER_TO_EMAIL`
+
+The backend implementation is intentionally split into reusable modules under `src/lib/server/` so contact and newsletter submissions follow the same validation and delivery pattern.

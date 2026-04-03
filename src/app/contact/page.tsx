@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock3, Mail, MapPin, PhoneCall } from "lucide-react";
@@ -5,6 +6,23 @@ import { ArrowRight, Clock3, Mail, MapPin, PhoneCall } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
 import { siteConfig } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Contact Support for Fit, Orders and Wholesale",
+  description:
+    "Contact CardSurvive for slab fit guidance, order support, or wholesale enquiries, with collector-focused help and email-based response times.",
+  keywords: [
+    "contact CardSurvive",
+    "slab protector support",
+    "wholesale graded card supplies",
+    "order support Australia",
+  ],
+  openGraph: {
+    title: "Contact Support for Fit, Orders and Wholesale",
+    description:
+      "Reach CardSurvive for fit help, order questions, and wholesale supply enquiries.",
+  },
+};
 
 const contactCards = [
   {
@@ -20,12 +38,12 @@ const contactCards = [
   {
     icon: MapPin,
     label: "Shipping scope",
-    value: `${siteConfig.shippingRegion} launch`,
+    value: `${siteConfig.shippingRegion}-first launch`,
   },
   {
     icon: PhoneCall,
-    label: "Support phone",
-    value: siteConfig.supportPhone,
+    label: "Support channel",
+    value: siteConfig.supportChannel,
   },
   {
     icon: Mail,
@@ -37,7 +55,7 @@ const contactCards = [
     label: "Wholesale enquiries",
     value: "Accepted for larger quantity orders.",
   },
-].filter((item) => !String(item.value).startsWith("[PLACEHOLDER"));
+];
 
 const contactGuides = [
   "For fit questions, include your slab type (PSA, BGS, TAG, or CGC).",

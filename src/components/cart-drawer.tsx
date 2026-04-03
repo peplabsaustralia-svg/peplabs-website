@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 
+import { StripeBadge } from "@/components/stripe-badge";
 import { formatPrice } from "@/data/site";
 import { useCart } from "@/components/cart-provider";
 
@@ -152,15 +152,7 @@ export function CartDrawer() {
                     >
                       Go to checkout
                     </Link>
-                    <div className="flex items-center justify-center gap-2 text-xs text-black/55">
-                      <Image
-                        src="/stripe-logo.svg"
-                        alt="Powered by Stripe"
-                        width={150}
-                        height={34}
-                        className="h-5 w-auto opacity-90 [filter:hue-rotate(186deg)_saturate(0.55)_brightness(0.72)]"
-                      />
-                    </div>
+                    <StripeBadge size="sm" />
                     <button
                       type="button"
                       onClick={closeCart}

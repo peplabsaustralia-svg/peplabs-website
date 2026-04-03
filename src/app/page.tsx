@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -11,14 +12,32 @@ import {
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import {
+  collectorHighlights,
   collectorPromises,
   launchStats,
   products,
-  reviewPlaceholders,
   siteConfig,
 } from "@/data/site";
 
 const icons = [ShieldCheck, SunMedium, Sparkles, Layers3];
+
+export const metadata: Metadata = {
+  title: "Premium Slab Protectors for PSA, BGS, TAG & CGC",
+  description:
+    "Shop CardSurvive slab protectors in AUD for PSA, BGS, TAG, and CGC collections with premium clarity, secure fit, and display-first protection.",
+  keywords: [
+    "CardSurvive",
+    "graded card slab protectors",
+    "PSA protector Australia",
+    "BGS protector",
+    "TAG CGC protector",
+  ],
+  openGraph: {
+    title: "Premium Slab Protectors for PSA, BGS, TAG & CGC",
+    description:
+      "Explore CardSurvive slab protection built for collectors who want secure fit, premium presentation, and straightforward checkout.",
+  },
+};
 
 export default function Home() {
   return (
@@ -196,27 +215,15 @@ export default function Home() {
       <section className="page-shell pb-24 md:pb-32">
         <Reveal>
           <div className="glass-panel p-8 md:p-10">
-            <p className="section-kicker">Collector trust</p>
+            <p className="section-kicker">Collector priorities</p>
             <h2 className="display-title mt-4 text-4xl text-black md:text-5xl">
-              What collectors are saying.
+              Built around what serious collectors actually care about.
             </h2>
-            <div className="mt-8 space-y-4">
-              {reviewPlaceholders.map((item) => (
-                <div key={item.author} className="rounded-[1.5rem] border border-black/8 bg-white/70 p-5">
-                  <p className="text-sm leading-7 text-black/60">&ldquo;{item.quote}&rdquo;</p>
-                  <div className="mt-5 flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-lg font-semibold text-black">{item.author}</p>
-                      <p className="mt-1 text-sm text-black/50">{item.role}</p>
-                    </div>
-                    <div className="flex shrink-0 gap-0.5 text-[var(--gold)]">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <svg key={i} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-10 w-10">
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      ))}
-                    </div>
-                  </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {collectorHighlights.map((item) => (
+                <div key={item.title} className="rounded-[1.5rem] border border-black/8 bg-white/70 p-5">
+                  <p className="text-lg font-semibold text-black">{item.title}</p>
+                  <p className="mt-3 text-sm leading-7 text-black/60">{item.body}</p>
                 </div>
               ))}
             </div>

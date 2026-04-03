@@ -18,12 +18,12 @@
 
 - [x] 1. Add mobile navigation menu
 - [x] 2. Add policy/legal pages (Privacy, Terms, Shipping, Returns)
-- [ ] 3. Wire contact form to real backend delivery
-- [ ] 4. Wire newsletter form to real backend delivery
-- [ ] 5. Standardize Stripe badge usage in payment areas
-- [ ] 6. Stabilize local dev workflow (single dev server behavior)
-- [ ] 7. Add page-specific SEO metadata for all key pages
-- [ ] 8. Remove remaining placeholder business data/content
+- [x] 3. Wire contact form to real backend delivery
+- [x] 4. Wire newsletter form to real backend delivery
+- [x] 5. Standardize Stripe badge usage in payment areas
+- [x] 6. Stabilize local dev workflow (single dev server behavior)
+- [x] 7. Add page-specific SEO metadata for all key pages
+- [x] 8. Remove remaining placeholder business data/content
 
 ---
 
@@ -202,3 +202,40 @@
 	- Added legal links to footer and checkout trust area.
 	- Included Australia-focused ACL/Privacy Act policy language and legal-review disclaimer.
 	- Validation: `npm run build` succeeds and routes render as static pages.
+- 2026-04-02: Task 3 completed (contact backend delivery with reusable pattern).
+	- Added reusable backend modules: `src/lib/server/form-validation.ts` and `src/lib/server/form-delivery.ts`.
+	- Added contact API route: `src/app/api/contact/route.ts` with server-side validation + Resend delivery.
+	- Wired `src/components/contact-form.tsx` to submit to `/api/contact` with loading/success/error UX states.
+	- Added delivery configuration placeholders to `.env.example` and setup docs in `README.md`.
+	- Validation: `npm run lint` and `npm run build` pass.
+- 2026-04-02: Task 4 completed (newsletter backend delivery using the shared pattern).
+	- Added reusable delivery config helper: `src/lib/server/form-config.ts` and extended `src/lib/server/form-validation.ts` for newsletter validation.
+	- Added newsletter API route: `src/app/api/newsletter/route.ts` using shared validation + Resend delivery modules.
+	- Wired `src/components/newsletter-form.tsx` to submit to `/api/newsletter` with loading/success/error UX states.
+	- Updated footer newsletter copy plus `.env.example` and `README.md` with newsletter delivery configuration.
+	- Validation: `npm run lint` and `npm run build` pass.
+- 2026-04-02: Task 5 completed (standardized Stripe badge usage).
+	- Added shared badge component: `src/components/stripe-badge.tsx`.
+	- Replaced manual Stripe logo treatments in `src/app/checkout/page.tsx`, `src/components/cart-drawer.tsx`, and `src/components/footer.tsx`.
+	- Removed custom tint/filter styling so payment trust marks use a consistent official badge presentation.
+	- Validation: `npm run lint` and `npm run build` pass.
+- 2026-04-02: Task 6 completed (local dev workflow stability).
+	- Added `scripts/stop-next-dev.mjs` to stop matching CardSurvive `next dev` processes and clear the local Next dev lock file.
+	- Added `npm run dev:stop` and `npm run dev:restart` scripts in `package.json`.
+	- Documented the recovery workflow in `README.md` so stale local dev processes can be cleared quickly.
+	- Validation: `npm run dev:stop`, `npm run lint`, and `npm run build` pass.
+- 2026-04-03: Task 7 completed (page-specific SEO metadata for key routes).
+	- Added targeted `Metadata` exports to `src/app/page.tsx`, `src/app/products/page.tsx`, `src/app/faq/page.tsx`, and `src/app/contact/page.tsx`.
+	- Refactored checkout into a server wrapper in `src/app/checkout/page.tsx` with a client component in `src/components/checkout-content.tsx` so checkout can expose route metadata cleanly.
+	- Added a no-index metadata policy for checkout while keeping descriptive metadata for shopper clarity.
+	- Validation: `npm run lint` and `npm run build` pass.
+- 2026-04-03: Task 8 completed (remaining placeholder business content removed).
+	- Replaced placeholder business fields in `src/data/site.ts` with honest launch-ready copy, including support-channel messaging and non-placeholder fit/shipping notes.
+	- Reworked the home trust section in `src/app/page.tsx` to remove fabricated review-style content and replace it with collector-priority messaging.
+	- Updated `src/app/contact/page.tsx` so the contact cards show real launch guidance rather than hiding a placeholder phone value.
+	- Validation: placeholder audit returned no remaining `[PLACEHOLDER]` business matches in `src/**/*`, and both `npm run lint` and `npm run build` pass.
+- 2026-04-03: Full verification pass completed across Tasks 1-8.
+	- Verified the main routes (`/`, `/products`, `/about`, `/faq`, `/contact`, `/checkout`, `/privacy`, `/terms`, `/shipping`, `/returns`) all return HTTP 200 in local dev.
+	- Verified `/api/contact`, `/api/newsletter`, and `/api/checkout` return graceful JSON error states when environment variables are not configured.
+	- Hardened `src/components/contact-form.tsx` and `src/components/newsletter-form.tsx` so network-level request failures show a user-friendly error instead of leaving the UI stuck in a submitting state.
+	- Validation: `npm run dev:stop`, `npm run dev`, `npm run lint`, and `npm run build` succeed; current local dev runs on port `3001` because another workspace process is using `3000`.

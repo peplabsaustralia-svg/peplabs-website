@@ -1,9 +1,28 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, ShieldCheck, Sparkles, SwatchBook } from "lucide-react";
 
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { products } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Shop Slab Protectors for PSA, BGS, TAG & CGC",
+  description:
+    "Browse CardSurvive slab protectors for PSA, BGS, TAG, and CGC cards with launch pricing in AUD, precision fit, and premium clear presentation.",
+  keywords: [
+    "shop slab protectors",
+    "PSA slab protector",
+    "BGS slab protector",
+    "TAG protector",
+    "CGC slab protector",
+  ],
+  openGraph: {
+    title: "Shop Slab Protectors for PSA, BGS, TAG & CGC",
+    description:
+      "Compare CardSurvive fit profiles and choose the right premium protector for your graded card collection.",
+  },
+};
 
 const valuePoints = [
   {

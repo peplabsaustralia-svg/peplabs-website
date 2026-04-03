@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 
 import { BrandLogo } from "@/components/brand-logo";
 import { navigation, siteConfig } from "@/data/site";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { StripeBadge } from "@/components/stripe-badge";
 
 const legalLinks = [
   { href: "/privacy", label: "Privacy" },
@@ -54,7 +54,7 @@ export function Footer() {
             <div className="flex flex-col items-center lg:items-start">
               <p className="section-kicker">Newsletter</p>
               <p className="mt-4 max-w-sm text-sm leading-7 text-black/62">
-                Keep the waitlist simple for now and replace this form when your email platform is ready.
+                Join for launch updates, new protector releases, and collector-focused fit notes.
               </p>
               <div className="mt-5 w-full max-w-sm lg:max-w-none">
                 <NewsletterForm />
@@ -75,22 +75,8 @@ export function Footer() {
                 </Link>
               ))}
             </div>
-            <div className="md:flex md:min-w-[250px] md:justify-end">
-              <Link
-                href="https://stripe.com"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex w-fit transition hover:opacity-80"
-                aria-label="Powered by Stripe"
-              >
-                <Image
-                  src="/stripe-logo.svg"
-                  alt="Powered by Stripe"
-                  width={150}
-                  height={34}
-                  className="h-8 w-auto opacity-90 [filter:hue-rotate(186deg)_saturate(0.55)_brightness(0.72)]"
-                />
-              </Link>
+            <div className="md:min-w-[250px]">
+              <StripeBadge align="end" />
             </div>
           </div>
         </div>

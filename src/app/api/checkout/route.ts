@@ -71,7 +71,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No valid products were found in the cart." }, { status: 400 });
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || new URL(request.url).origin;
   const stripe = new Stripe(stripeSecretKey);
 
   const session = await stripe.checkout.sessions.create({

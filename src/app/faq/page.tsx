@@ -1,7 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Reveal } from "@/components/reveal";
 import { faqs } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Collector FAQ for Fit, Shipping and Checkout",
+  description:
+    "Read CardSurvive answers on slab fit, shipping scope, payment security, wholesale enquiries, and support response times before ordering.",
+  keywords: [
+    "CardSurvive FAQ",
+    "slab protector FAQ",
+    "graded card shipping Australia",
+    "secure checkout FAQ",
+  ],
+  openGraph: {
+    title: "Collector FAQ for Fit, Shipping and Checkout",
+    description:
+      "Find clear answers about CardSurvive fit, protection, shipping, and checkout before you order.",
+  },
+};
 
 export default function FaqPage() {
   return (

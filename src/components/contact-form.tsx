@@ -3,12 +3,61 @@
 import { FormEvent, useState } from "react";
 
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [statusMessage, setStatusMessage] = useState(
+    "Send us your details and we will reply by email.",
+  );
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    event.currentTarget.reset();
-    setStatus("success");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    setStatus("submitting");
+    setStatusMessage("Sending your message...");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          topic: formData.get("topic"),
+          orderNumber: formData.get("orderNumber"),
+          slabType: formData.get("slabType"),
+          subject: formData.get("subject"),
+          message: formData.get("message"),
+        }),
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        mode?: "development" | "live";
+      };
+
+      if (response.ok) {
+        form.reset();
+        setStatus("success");
+        setStatusMessage(
+          payload.mode === "development"
+            ? "Message captured in local dev mode. Add your email settings to enable real delivery."
+            : "Thanks, your message has been delivered. Our team will reply by email soon.",
+        );
+        return;
+      }
+
+      const errorMessage = payload.error ?? "We could not send your message right now. Please try again shortly.";
+
+      setStatus("error");
+      setStatusMessage(errorMessage);
+    } catch {
+      setStatus("error");
+      setStatusMessage("We could not send your message right now. Please check your connection and try again.");
+    }
   };
 
   return (
@@ -92,16 +141,15 @@ export function ContactForm() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <button
           type="submit"
+          disabled={status === "submitting"}
           className="min-h-12 w-full rounded-full bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:w-auto"
         >
-          Send message
+          {status === "submitting" ? "Sending..." : "Send message"}
         </button>
         <p className="text-xs uppercase tracking-[0.22em] text-black/55">Target response: within 1 business day</p>
       </div>
-      <p className="mt-4 text-sm leading-6 text-black/65">
-        {status === "success"
-          ? "Thanks, your message has been received. Our team will reply by email soon."
-          : "This form is currently configured as a front-end capture flow and can be connected to your preferred backend service."}
+      <p aria-live="polite" className="mt-4 text-sm leading-6 text-black/65">
+        {statusMessage}
       </p>
     </form>
   );
