@@ -39,7 +39,14 @@ export function ProductCard({
 
         <p className="mt-5 text-base leading-7 text-black/65">{product.description}</p>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        <Link
+          href={`/products/${product.id}`}
+          className="mt-4 inline-block text-sm font-medium text-black/55 underline decoration-black/20 underline-offset-4 transition hover:text-black hover:decoration-black/40"
+        >
+          View full details
+        </Link>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <button
             type="button"
             onClick={() => {

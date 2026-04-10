@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
-import { products } from "@/data/site";
+import { products, siteConfig } from "@/data/site";
 
 type CheckoutRequestBody = {
   items?: Array<{
@@ -74,13 +74,41 @@ export async function POST(request: Request) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || new URL(request.url).origin;
   const stripe = new Stripe(stripeSecretKey);
 
+  const metadata: Record<string, string> = {
+    order_items: JSON.stringify(
+      lineItems.map((li, i) => ({
+        id: body.items![i].productId,
+        name: li.price_data.product_data.name,
+        qty: li.quantity,
+        unit: li.price_data.unit_amount,
+      })),
+    ),
+  };
+
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
-    success_url: `${siteUrl}/checkout?checkout=success`,
+    success_url: `${siteUrl}/checkout?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl}/checkout?checkout=cancelled`,
     shipping_address_collection: {
       allowed_countries: ["AU"],
     },
+    shipping_options: [
+      {
+        shipping_rate_data: {
+          type: "fixed_amount",
+          fixed_amount: {
+            amount: Math.round(siteConfig.shippingRateAud * 100),
+            currency: "aud",
+          },
+          display_name: siteConfig.shippingLabel,
+          delivery_estimate: {
+            minimum: { unit: "business_day", value: 3 },
+            maximum: { unit: "business_day", value: 7 },
+          },
+        },
+      },
+    ],
+    metadata,
     line_items: lineItems,
   });
 

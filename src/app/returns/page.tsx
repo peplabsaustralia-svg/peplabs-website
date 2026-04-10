@@ -105,11 +105,6 @@ export default function ReturnsPage() {
               .
             </p>
           </div>
-
-          <p className="rounded-[1.2rem] border border-dashed border-black/14 bg-[rgba(255,251,244,0.7)] px-4 py-3 text-xs leading-6 text-black/55">
-            This policy is a practical ecommerce template and is not legal advice. Obtain independent
-            legal review before production use.
-          </p>
         </div>
       </section>
     </>

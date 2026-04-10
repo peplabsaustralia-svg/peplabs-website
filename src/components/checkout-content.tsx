@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, Lock, Minus, Plus, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useCart } from "@/components/cart-provider";
 import { Reveal } from "@/components/reveal";
 import { StripeBadge } from "@/components/stripe-badge";
-import { formatPrice } from "@/data/site";
+import { formatPrice, siteConfig } from "@/data/site";
 
 const checkoutTrustPoints = [
   "Secure Stripe payment flow",
@@ -18,9 +18,10 @@ const checkoutTrustPoints = [
 
 export function CheckoutContent() {
   const searchParams = useSearchParams();
-  const { items, subtotal, removeItem, updateQuantity } = useCart();
+  const { items, subtotal, removeItem, updateQuantity, clearCart } = useCart();
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const hasCleared = useRef(false);
 
   const handleCheckout = async () => {
     try {
@@ -54,6 +55,14 @@ export function CheckoutContent() {
   };
 
   const checkoutState = searchParams.get("checkout");
+  const sessionId = searchParams.get("session_id");
+
+  useEffect(() => {
+    if (checkoutState === "success" && !hasCleared.current) {
+      hasCleared.current = true;
+      clearCart();
+    }
+  }, [checkoutState, clearCart]);
 
   return (
     <>
@@ -76,7 +85,17 @@ export function CheckoutContent() {
         {checkoutState === "success" ? (
           <div className="mb-6 flex items-start gap-3 rounded-[1.3rem] border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm text-emerald-900">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-            <p>Payment was completed successfully. You can now add a dedicated order confirmation page if required.</p>
+            <div>
+              <p className="font-semibold">Payment completed successfully.</p>
+              <p className="mt-1 text-emerald-800/80">
+                A confirmation email with your order reference has been sent to the email address provided at checkout.
+              </p>
+              {sessionId ? (
+                <p className="mt-2 font-mono text-xs text-emerald-700/70">
+                  Session ref: {sessionId.slice(-8).toUpperCase()}
+                </p>
+              ) : null}
+            </div>
           </div>
         ) : null}
 
@@ -171,7 +190,7 @@ export function CheckoutContent() {
               </div>
               <div className="mt-2 flex items-center justify-between text-sm text-black/58">
                 <span>Shipping</span>
-                <span>Calculated at checkout</span>
+                <span>{items.length > 0 ? `${formatPrice(siteConfig.shippingRateAud)} flat rate` : "—"}</span>
               </div>
               <div className="mt-2 flex items-center justify-between text-sm text-black/58">
                 <span>Taxes</span>
@@ -179,7 +198,9 @@ export function CheckoutContent() {
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-black/8 pt-4">
                 <span className="text-sm text-black/58">Estimated total</span>
-                <span className="text-2xl font-semibold text-black">{formatPrice(subtotal)}</span>
+                <span className="text-2xl font-semibold text-black">
+                  {formatPrice(items.length > 0 ? subtotal + siteConfig.shippingRateAud : 0)}
+                </span>
               </div>
             </div>
 
@@ -213,10 +234,6 @@ export function CheckoutContent() {
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div className="mt-4 rounded-[1.3rem] border border-dashed border-black/12 bg-white/75 px-4 py-3 text-xs leading-6 text-black/58">
-              Live Stripe redirects require STRIPE_SECRET_KEY and NEXT_PUBLIC_SITE_URL in your environment.
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-black/58">

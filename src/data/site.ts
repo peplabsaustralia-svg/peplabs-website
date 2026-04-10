@@ -37,7 +37,7 @@ export const navigation: NavLink[] = [
 
 export const siteConfig = {
   name: "CardSurvive",
-  tagline: "ULTIMATE PROTECTION FOR YOUR GRADED CARDS",
+  tagline: "KEEPING YOUR PRISTINES PRISTINE",
   summary:
     "Secure your prized possessions with CardSurvive. Fits PSA, Beckett, TAG and CGC slabs with a premium display-first shell.",
   announcement: "Australian launch pricing is live for the first CardSurvive drop.",
@@ -46,6 +46,9 @@ export const siteConfig = {
   supportEmail: "support@cardsurvive.com.au",
   supportChannel: "Email-only support at launch",
   responseTime: "Replies within 1 business day",
+  shippingRateAud: 14.95,
+  shippingLabel: "Standard Shipping",
+  shippingEstimate: "3–7 business days",
 };
 
 export const collectorPromises = [
