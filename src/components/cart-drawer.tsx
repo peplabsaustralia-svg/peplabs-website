@@ -1,18 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 
 import { StripeBadge } from "@/components/stripe-badge";
-import { formatPrice } from "@/data/site";
+import { formatPrice, products } from "@/data/site";
 import { useCart } from "@/components/cart-provider";
 import { trackViewCart } from "@/lib/analytics";
 import {
   itemsUntilFreeShipping,
   qualifiesForFreeShipping,
 } from "@/lib/shipping";
+
+const productImageMap = new Map(products.map((p) => [p.id, p.image]));
 
 export function CartDrawer() {
   const { items, subtotal, totalItems, isOpen, closeCart, removeItem, updateQuantity } = useCart();
@@ -119,51 +122,71 @@ export function CartDrawer() {
                 )}
 
                 <div className="mt-6 flex-1 space-y-4 overflow-y-auto pr-2">
-                  {items.map((item) => (
-                    <div
-                      key={item.id}
-                      className="rounded-[1.75rem] border border-black/8 bg-white/80 p-5 shadow-[0_24px_60px_rgba(15,23,42,0.08)]"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <p className="text-lg font-semibold text-black">{item.name}</p>
-                          <p className="mt-1 text-sm text-black/55">{item.fit}</p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => removeItem(item.id)}
-                          className="text-sm text-black/45 transition hover:text-black"
-                        >
-                          Remove
-                        </button>
-                      </div>
+                  {items.map((item) => {
+                    const imageSrc = productImageMap.get(item.id);
 
-                      <div className="mt-5 flex items-center justify-between gap-4">
-                        <div className="inline-flex items-center rounded-full border border-black/10 bg-[var(--highlight)] px-2 py-1">
-                          <button
-                            type="button"
-                            onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                            className="rounded-full p-2 text-black/65 transition hover:bg-white"
-                          >
-                            <Minus className="h-4 w-4" />
-                          </button>
-                          <span className="min-w-10 text-center text-sm font-medium text-black">
-                            {item.quantity}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                            className="rounded-full p-2 text-black/65 transition hover:bg-white"
-                          >
-                            <Plus className="h-4 w-4" />
-                          </button>
+                    return (
+                      <div
+                        key={item.id}
+                        className="rounded-[1.75rem] border border-black/8 bg-white/80 p-5 shadow-[0_24px_60px_rgba(15,23,42,0.08)]"
+                      >
+                        <div className="flex items-start gap-4">
+                          {imageSrc ? (
+                            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[1.1rem] bg-[#f7f5f2]">
+                              <Image
+                                src={imageSrc}
+                                alt={item.name}
+                                fill
+                                sizes="80px"
+                                className="object-contain object-center p-2"
+                              />
+                            </div>
+                          ) : null}
+
+                          <div className="flex-1">
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <p className="text-base font-semibold text-black">{item.name}</p>
+                                <p className="mt-1 text-sm text-black/55">{item.fit}</p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => removeItem(item.id)}
+                                className="shrink-0 text-sm text-black/45 transition hover:text-black"
+                              >
+                                Remove
+                              </button>
+                            </div>
+
+                            <div className="mt-4 flex items-center justify-between gap-3">
+                              <div className="inline-flex items-center rounded-full border border-black/10 bg-[var(--highlight)] px-2 py-1">
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                  className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
+                                >
+                                  <Minus className="h-4 w-4" />
+                                </button>
+                                <span className="min-w-8 text-center text-sm font-medium text-black">
+                                  {item.quantity}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                  className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
+                                >
+                                  <Plus className="h-4 w-4" />
+                                </button>
+                              </div>
+                              <p className="text-base font-semibold text-black">
+                                {formatPrice(item.price * item.quantity)}
+                              </p>
+                            </div>
+                          </div>
                         </div>
-                        <p className="text-base font-semibold text-black">
-                          {formatPrice(item.price * item.quantity)}
-                        </p>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <div className="mt-6 rounded-[2rem] border border-black/8 bg-white/85 p-6 shadow-[0_24px_60px_rgba(15,23,42,0.08)]">
