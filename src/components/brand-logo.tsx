@@ -27,7 +27,7 @@ export function BrandLogo({
       </div>
       <div className="min-w-0">
         <Image
-          src="/cardsurive-logo-text-only-navy.png"
+          src="/cardsurvive-logo-text-only-navy.png"
           alt="CardSurvive"
           width={600}
           height={120}
