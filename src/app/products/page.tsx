@@ -77,7 +77,7 @@ export default function ProductsPage() {
             <h1 className="display-title mt-5 max-w-4xl text-4xl text-white md:text-6xl">
               Choose the exact protector for your slab and keep every card display-ready.
             </h1>
-            <p className="mt-5 max-w-3xl text-base leading-8 text-white/75 md:text-lg">
+            <p className="mt-5 max-w-3xl text-base leading-8 text-white/85 md:text-lg">
               Three fit profiles, one premium standard: secure fit, clean clarity, and collector-first finish.
             </p>
 

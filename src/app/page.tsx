@@ -70,7 +70,7 @@ export default function Home() {
                   href="/about"
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
                 >
-                  Learn more
+                  Our story
                 </Link>
               </div>
             </Reveal>
@@ -80,10 +80,12 @@ export default function Home() {
         <div className="relative -mt-[7.5rem] min-h-[64vh] w-full overflow-hidden">
           <Image
             src="/hero-banner.png"
-            alt="CardSurvive hero banner"
+            alt=""
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
+            quality={75}
             className="object-cover object-[80%_20%]"
           />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--brand-primary)_0%,rgba(15,51,88,0.78)_8%,rgba(15,51,88,0.34)_16%,rgba(15,51,88,0.08)_28%,rgba(15,51,88,0.04)_72%,rgba(15,51,88,0.32)_100%)]" />
@@ -94,10 +96,12 @@ export default function Home() {
       <section className="relative hidden min-h-[92vh] w-full overflow-hidden md:block">
         <Image
           src="/hero-banner.png"
-          alt="CardSurvive hero banner"
+          alt=""
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
+          quality={75}
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,28,52,0.8)_0%,rgba(8,28,52,0.5)_48%,rgba(8,28,52,0.18)_100%)]" />
@@ -110,7 +114,7 @@ export default function Home() {
                 <h1 className="display-title mt-5 text-4xl text-white md:text-6xl xl:text-7xl">
                   Ultimate <span className="accent-word">protection</span> for the slabs worth keeping pristine.
                 </h1>
-                <p className="mt-6 max-w-xl text-base leading-8 text-white/70 md:text-lg">
+                <p className="mt-6 max-w-xl text-base leading-8 text-white/85 md:text-lg">
                   {siteConfig.summary}
                 </p>
 
@@ -130,7 +134,7 @@ export default function Home() {
                     href="/about"
                     className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
                   >
-                    Learn more
+                    Our story
                   </Link>
                 </div>
 
@@ -248,7 +252,7 @@ export default function Home() {
             <h2 className="display-title mx-auto mt-4 max-w-3xl text-center text-4xl text-white md:mx-0 md:text-left md:text-5xl">
               Premium protection. Zero guesswork.
             </h2>
-            <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-8 text-white/75 md:mx-0 md:text-left">
+            <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-8 text-white/85 md:mx-0 md:text-left">
               Pick your slab format, add to cart, and secure your collection with the same display-first finish trusted by serious collectors.
             </p>
 

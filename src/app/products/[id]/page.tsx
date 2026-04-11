@@ -54,7 +54,7 @@ export default async function ProductDetailPage({ params }: Props) {
           <Reveal>
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 text-sm font-medium text-white/70 transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-medium text-white/85 transition hover:text-white"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to all products
@@ -80,7 +80,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   </span>
                 </div>
 
-                <p className="mt-6 max-w-xl text-base leading-8 text-white/75 md:text-lg">
+                <p className="mt-6 max-w-xl text-base leading-8 text-white/85 md:text-lg">
                   {product.description}
                 </p>
 
