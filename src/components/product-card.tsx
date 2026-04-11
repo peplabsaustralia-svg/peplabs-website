@@ -14,36 +14,37 @@ export function ProductCard({
 }) {
   const { addItem, openCart } = useCart();
 
+  const detailHref = `/products/${product.id}`;
+
   return (
-    <article className="glass-panel overflow-hidden">
-      <div className="relative w-full bg-[#f7f5f2]" style={{ aspectRatio: "3/4" }}>
-        <Image
-          src={product.image}
-          alt={product.name}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 380px"
-          className="object-contain object-center p-6"
-        />
-      </div>
+    <article className="glass-panel group overflow-hidden">
+      <Link href={detailHref} className="block focus:outline-none">
+        <div className="relative w-full overflow-hidden bg-[#f7f5f2]" style={{ aspectRatio: "3/4" }}>
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 380px"
+            className="object-contain object-center p-6 transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      </Link>
 
       <div className="p-6 md:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
+          <Link href={detailHref} className="flex-1 focus:outline-none">
             <p className="text-sm uppercase tracking-[0.28em] text-black/45">{product.fit}</p>
-            <h3 className="mt-3 text-2xl font-semibold text-black">{product.name}</h3>
-          </div>
+            <h3 className="mt-3 text-2xl font-semibold text-black transition-colors group-hover:text-[var(--brand-primary)]">
+              {product.name}
+            </h3>
+          </Link>
           <div className="rounded-full border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.16)] px-4 py-2 text-sm font-semibold text-[var(--brand-primary)] shadow-[0_14px_36px_rgba(10,39,66,0.1)]">
             {formatPrice(product.price)}
           </div>
         </div>
 
-        <p className="mt-5 text-base leading-7 text-black/65">{product.description}</p>
-
-        <Link
-          href={`/products/${product.id}`}
-          className="mt-4 inline-block text-sm font-medium text-black/55 underline decoration-black/20 underline-offset-4 transition hover:text-black hover:decoration-black/40"
-        >
-          View full details
+        <Link href={detailHref} className="block focus:outline-none">
+          <p className="mt-5 text-base leading-7 text-black/65">{product.description}</p>
         </Link>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -59,10 +60,10 @@ export function ProductCard({
             Add to cart
           </button>
           <Link
-            href="/checkout"
+            href={detailHref}
             className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-black/15 bg-white/75 px-5 text-sm font-semibold text-black transition hover:-translate-y-0.5 hover:bg-white"
           >
-            Checkout now
+            View details
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
