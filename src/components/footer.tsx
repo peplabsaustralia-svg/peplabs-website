@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
 import { navigation, siteConfig } from "@/data/site";
@@ -13,17 +12,9 @@ const legalLinks = [
   { href: "/returns", label: "Returns" },
 ];
 
-const familySites = [
-  {
-    href: "https://grading.cardrevive.com.au",
-    label: "Cardrevive Grading",
-    description: "Professional pregrading service",
-  },
-  {
-    href: "https://cardrevive.com.au",
-    label: "Cardrevive",
-    description: "Card restoration experts",
-  },
+const externalLinks = [
+  { href: "https://grading.cardrevive.com.au", label: "AI-Pregrading" },
+  { href: "https://cardrevive.com.au", label: "Card Restoration" },
 ];
 
 export function Footer() {
@@ -62,6 +53,17 @@ export function Footer() {
                     {link.label}
                   </Link>
                 ))}
+                {externalLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center border-b border-transparent pb-1 transition hover:border-black/20 hover:text-black"
+                  >
+                    {link.label}
+                  </a>
+                ))}
               </div>
             </div>
 
@@ -76,35 +78,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-black/8 pt-8">
-            <div className="flex flex-col items-center gap-4 text-center lg:flex-row lg:items-start lg:text-left">
-              <div className="lg:min-w-[220px]">
-                <p className="section-kicker">Cardrevive family</p>
-                <p className="mt-3 text-sm leading-6 text-black/58">
-                  Explore our full suite of services for collectors.
-                </p>
-              </div>
-              <div className="grid w-full gap-3 sm:grid-cols-2">
-                {familySites.map((site) => (
-                  <a
-                    key={site.href}
-                    href={site.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 rounded-[1.3rem] border border-black/10 bg-white/75 px-5 py-4 transition hover:-translate-y-0.5 hover:border-[rgba(201,163,77,0.5)] hover:bg-white"
-                  >
-                    <div className="text-left">
-                      <p className="text-sm font-semibold text-black">{site.label}</p>
-                      <p className="mt-1 text-xs text-black/55">{site.description}</p>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-black/40 transition group-hover:text-[var(--gold-strong)]" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 flex flex-col items-center gap-4 border-t border-black/8 pt-6 text-center text-sm text-black/52 md:flex-row md:items-center md:justify-between md:text-left">
+          <div className="mt-10 flex flex-col items-center gap-4 border-t border-black/8 pt-6 text-center text-sm text-black/52 md:flex-row md:items-center md:justify-between md:text-left">
             <p className="md:min-w-[250px]">© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
             <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-black/62 md:flex-1 md:flex-nowrap md:justify-center md:gap-5">
               {legalLinks.map((link) => (
