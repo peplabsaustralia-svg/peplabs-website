@@ -359,11 +359,11 @@ function buildEmailShell(args: {
               <a href="${escapeHtml(siteConfig.websiteUrl)}" style="text-decoration:none;display:inline-block;">
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table;">
                   <tr>
-                    <td style="vertical-align:middle;padding-right:12px;">
-                      <img src="${escapeHtml(siteConfig.websiteUrl)}/cardsurvive-shield.png" alt="CardSurvive" width="56" height="56" style="display:block;width:56px;height:56px;" />
+                    <td style="vertical-align:middle;padding-right:14px;">
+                      <img src="${escapeHtml(siteConfig.websiteUrl)}/cardsurvive-shield.png" alt="" width="56" height="56" style="display:block;width:56px;height:56px;" />
                     </td>
                     <td style="vertical-align:middle;">
-                      <div style="font-size:30px;font-weight:800;line-height:1;letter-spacing:-0.05em;color:${BRAND_NAVY};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">cardsurvive</div>
+                      <img src="${escapeHtml(siteConfig.websiteUrl)}/cardsurvive-logo-text-only.png" alt="CardSurvive" height="40" style="display:block;height:40px;width:auto;" />
                     </td>
                   </tr>
                 </table>
