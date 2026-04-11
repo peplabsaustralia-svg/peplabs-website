@@ -3,6 +3,7 @@ export type EmailDeliveryRequest = {
   to: string;
   subject: string;
   text: string;
+  html?: string;
   replyTo?: string;
 };
 
@@ -33,6 +34,7 @@ export async function sendEmailViaResend(request: EmailDeliveryRequest): Promise
       to: [request.to],
       subject: request.subject,
       text: request.text,
+      html: request.html,
       reply_to: request.replyTo,
     }),
   });

@@ -49,6 +49,10 @@ export const siteConfig = {
   shippingRateAud: 14.95,
   shippingLabel: "Standard Shipping",
   shippingEstimate: "3–7 business days",
+  legalEntity: "Cardrevive Pty Ltd",
+  abn: "18 697 032 803",
+  gstRate: 0.1,
+  websiteUrl: "https://www.cardsurvive.com.au",
 };
 
 export const collectorPromises = [

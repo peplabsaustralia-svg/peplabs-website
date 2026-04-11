@@ -4,8 +4,10 @@ import Stripe from "stripe";
 import { getEmailDeliveryConfig } from "@/lib/server/form-config";
 import { sendEmailViaResend } from "@/lib/server/form-delivery";
 import {
-  buildCustomerEmailBody,
-  buildOwnerNotificationBody,
+  buildCustomerEmailHtml,
+  buildCustomerEmailText,
+  buildOwnerNotificationHtml,
+  buildOwnerNotificationText,
   generateOrderReference,
 } from "@/lib/server/order-utils";
 
@@ -58,9 +60,10 @@ export async function POST(request: Request) {
   }
 
   const orderRef = generateOrderReference(session.id, session.created);
+  const orderDate = new Date(session.created * 1000);
 
   // Parse items from session metadata (gracefully handle missing/malformed data).
-  let items: Array<{ name: string; qty: number; unit: number }> = [];
+  let items: Array<{ id?: string; name: string; qty: number; unit: number }> = [];
 
   try {
     const raw = session.metadata?.order_items;
@@ -72,17 +75,21 @@ export async function POST(request: Request) {
     console.error("[webhook] Failed to parse order_items metadata", session.id);
   }
 
-  // Assemble shipping address.
+  // Assemble shipping address from Stripe's structured fields.
   const shipping = session.collected_information?.shipping_details;
   const shippingName = shipping?.name ?? "N/A";
   const addr = shipping?.address;
-  const shippingAddress = addr
-    ? [addr.line1, addr.line2, addr.city, addr.state, addr.postal_code, addr.country]
-        .filter(Boolean)
-        .join(", ")
-    : "N/A";
+  const address = {
+    line1: addr?.line1 ?? null,
+    line2: addr?.line2 ?? null,
+    city: addr?.city ?? null,
+    state: addr?.state ?? null,
+    postalCode: addr?.postal_code ?? null,
+    country: addr?.country ?? null,
+  };
 
   const totalAmount = session.amount_total ?? 0;
+  const shippingAmount = session.shipping_cost?.amount_total ?? 0;
   const currency = session.currency ?? "aud";
 
   // --- Customer confirmation email ---
@@ -97,18 +104,23 @@ export async function POST(request: Request) {
       ? "CardSurvive Orders <orders@cardsurvive.local>"
       : orderConfig.from;
 
+  const orderEmailData = {
+    reference: orderRef,
+    items,
+    totalAmount,
+    shippingAmount,
+    currency,
+    shippingName,
+    address,
+    orderDate,
+  };
+
   const customerEmailResult = await sendEmailViaResend({
     from: fromAddress,
     to: customerEmail,
-    subject: `Order confirmed — ${orderRef}`,
-    text: buildCustomerEmailBody({
-      reference: orderRef,
-      items,
-      totalAmount,
-      currency,
-      shippingName,
-      shippingAddress,
-    }),
+    subject: `Tax Invoice — Order ${orderRef}`,
+    text: buildCustomerEmailText(orderEmailData),
+    html: buildCustomerEmailHtml(orderEmailData),
   });
 
   if (!customerEmailResult.ok) {
@@ -117,19 +129,14 @@ export async function POST(request: Request) {
 
   // --- Owner notification email ---
   if (!("error" in orderConfig)) {
+    const ownerData = { ...orderEmailData, customerEmail };
+
     const ownerEmailResult = await sendEmailViaResend({
       from: orderConfig.from,
       to: orderConfig.to,
       subject: `New order — ${orderRef}`,
-      text: buildOwnerNotificationBody({
-        reference: orderRef,
-        customerEmail,
-        items,
-        totalAmount,
-        currency,
-        shippingName,
-        shippingAddress,
-      }),
+      text: buildOwnerNotificationText(ownerData),
+      html: buildOwnerNotificationHtml(ownerData),
     });
 
     if (!ownerEmailResult.ok) {
