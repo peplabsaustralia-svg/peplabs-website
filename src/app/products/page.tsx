@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ShieldCheck, Sparkles, SwatchBook } from "lucide-react";
 
 import { ProductCard } from "@/components/product-card";
+import { ProductListTracker } from "@/components/product-list-tracker";
 import { Reveal } from "@/components/reveal";
 import { products } from "@/data/site";
 
@@ -64,6 +65,7 @@ const compareRows = [
 export default function ProductsPage() {
   return (
     <>
+      <ProductListTracker products={products} listName="Products page" />
       <section className="relative overflow-hidden bg-[linear-gradient(135deg,var(--brand-primary),#1d4f7f)] py-18 md:py-24">
         <div className="absolute -top-20 right-[-8rem] h-72 w-72 rounded-full bg-[rgba(201,163,77,0.25)] blur-3xl" />
         <div className="absolute -bottom-24 left-[-7rem] h-72 w-72 rounded-full bg-[rgba(255,255,255,0.12)] blur-3xl" />

@@ -50,7 +50,7 @@ export const siteConfig = {
   shippingLabel: "Standard Shipping",
   shippingEstimate: "3–7 business days",
   freeShippingThreshold: 5,
-  legalEntity: "Cardrevive Pty Ltd",
+  legalEntity: "CardSurvive Pty Ltd",
   abn: "18 697 032 803",
   gstRate: 0.1,
   websiteUrl: "https://www.cardsurvive.com.au",

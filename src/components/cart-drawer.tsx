@@ -8,6 +8,7 @@ import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { StripeBadge } from "@/components/stripe-badge";
 import { formatPrice } from "@/data/site";
 import { useCart } from "@/components/cart-provider";
+import { trackViewCart } from "@/lib/analytics";
 import {
   itemsUntilFreeShipping,
   qualifiesForFreeShipping,
@@ -18,6 +19,12 @@ export function CartDrawer() {
 
   const isFreeShipping = qualifiesForFreeShipping(totalItems);
   const itemsToUnlock = itemsUntilFreeShipping(totalItems);
+
+  useEffect(() => {
+    if (isOpen && items.length > 0) {
+      trackViewCart(items, subtotal);
+    }
+  }, [isOpen, items, subtotal]);
 
   useEffect(() => {
     if (!isOpen) {

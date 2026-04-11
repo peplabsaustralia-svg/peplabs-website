@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Package, Ruler, Truck } from "lucide-react";
 
 import { ProductActions } from "@/components/product-actions";
+import { ProductViewTracker } from "@/components/product-view-tracker";
 import { Reveal } from "@/components/reveal";
 import { formatPrice, products, siteConfig } from "@/data/site";
 
@@ -44,6 +45,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
   return (
     <>
+      <ProductViewTracker product={product} />
       <section className="relative overflow-hidden bg-[linear-gradient(135deg,var(--brand-primary),#1d4f7f)]">
         <div className="absolute -top-20 right-[-8rem] h-72 w-72 rounded-full bg-[rgba(201,163,77,0.25)] blur-3xl" />
         <div className="absolute -bottom-24 left-[-7rem] h-72 w-72 rounded-full bg-[rgba(255,255,255,0.12)] blur-3xl" />

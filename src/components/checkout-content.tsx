@@ -9,6 +9,7 @@ import { useCart } from "@/components/cart-provider";
 import { Reveal } from "@/components/reveal";
 import { StripeBadge } from "@/components/stripe-badge";
 import { formatPrice, siteConfig } from "@/data/site";
+import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 import {
   calculateShippingAud,
   itemsUntilFreeShipping,
@@ -36,6 +37,8 @@ export function CheckoutContent() {
     try {
       setStatus("loading");
       setError(null);
+
+      trackBeginCheckout(items, subtotal + shippingAmount);
 
       const response = await fetch("/api/checkout", {
         method: "POST",
@@ -67,11 +70,29 @@ export function CheckoutContent() {
   const sessionId = searchParams.get("session_id");
 
   useEffect(() => {
-    if (checkoutState === "success" && !hasCleared.current) {
-      hasCleared.current = true;
-      clearCart();
+    if (checkoutState !== "success" || hasCleared.current) {
+      return;
     }
-  }, [checkoutState, clearCart]);
+
+    // Snapshot totals before clearing — GA needs the cart data for the purchase event.
+    if (items.length > 0 && sessionId) {
+      const gstRate = siteConfig.gstRate;
+      const totalIncGst = subtotal + shippingAmount;
+      // GST extraction from a GST-inclusive total: total × gstRate / (1 + gstRate).
+      const tax = totalIncGst * (gstRate / (1 + gstRate));
+
+      trackPurchase({
+        transactionId: sessionId,
+        value: totalIncGst,
+        shipping: shippingAmount,
+        tax,
+        items,
+      });
+    }
+
+    hasCleared.current = true;
+    clearCart();
+  }, [checkoutState, clearCart, items, sessionId, shippingAmount, subtotal]);
 
   return (
     <>

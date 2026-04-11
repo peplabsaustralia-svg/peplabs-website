@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 import type { Product } from "@/data/site";
+import { trackAddToCart, trackRemoveFromCart } from "@/lib/analytics";
 
 type CartItem = Pick<Product, "id" | "name" | "price" | "fit"> & {
   quantity: number;
@@ -62,6 +63,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [isOpen]);
 
   const addItem = (product: Product) => {
+    trackAddToCart(product, 1);
     setItems((currentItems) => {
       const existingItem = currentItems.find((item) => item.id === product.id);
 
@@ -85,7 +87,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const removeItem = (productId: string) => {
-    setItems((currentItems) => currentItems.filter((item) => item.id !== productId));
+    setItems((currentItems) => {
+      const removed = currentItems.find((item) => item.id === productId);
+      if (removed) {
+        trackRemoveFromCart(removed, removed.quantity);
+      }
+      return currentItems.filter((item) => item.id !== productId);
+    });
   };
 
   const updateQuantity = (productId: string, quantity: number) => {

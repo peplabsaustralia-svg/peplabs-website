@@ -225,7 +225,7 @@ export function buildCustomerEmailText(data: OrderEmailData): string {
     "",
     "You will receive a shipping notification once your order is dispatched.",
     "",
-    `Seller: ${siteConfig.legalEntity} trading as CardSurvive`,
+    `Seller: ${siteConfig.legalEntity}`,
     `ABN: ${siteConfig.abn}`,
     "",
     "If you have any questions, reply to this email or contact support@cardsurvive.com.au.",
@@ -391,7 +391,7 @@ function buildEmailShell(args: {
             <td style="padding:28px 16px 0 16px;text-align:center;font-size:12px;color:${TEXT_MUTED};line-height:1.6;">
               ${args.footerHtml ?? ""}
               <div style="margin-top:16px;">
-                ${escapeHtml(siteConfig.legalEntity)} trading as CardSurvive<br />
+                ${escapeHtml(siteConfig.legalEntity)}<br />
                 ABN: ${escapeHtml(siteConfig.abn)}<br />
                 <a href="${escapeHtml(siteConfig.websiteUrl)}" style="color:${BRAND_GOLD_DARK};text-decoration:none;">${escapeHtml(siteConfig.websiteUrl.replace(/^https?:\/\//, ""))}</a>
                 &nbsp;•&nbsp;
