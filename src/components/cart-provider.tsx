@@ -87,13 +87,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const removeItem = (productId: string) => {
-    setItems((currentItems) => {
-      const removed = currentItems.find((item) => item.id === productId);
-      if (removed) {
-        trackRemoveFromCart(removed, removed.quantity);
-      }
-      return currentItems.filter((item) => item.id !== productId);
-    });
+    const removed = items.find((item) => item.id === productId);
+    if (removed) {
+      trackRemoveFromCart(removed, removed.quantity);
+    }
+    setItems((currentItems) => currentItems.filter((item) => item.id !== productId));
   };
 
   const updateQuantity = (productId: string, quantity: number) => {

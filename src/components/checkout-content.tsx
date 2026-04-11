@@ -241,8 +241,8 @@ export function CheckoutContent() {
                 )}
               </div>
               <div className="mt-2 flex items-center justify-between text-sm text-black/58">
-                <span>Taxes</span>
-                <span>Calculated at checkout</span>
+                <span>GST (10%)</span>
+                <span>Included</span>
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-black/8 pt-4">
                 <span className="text-sm text-black/58">Estimated total</span>

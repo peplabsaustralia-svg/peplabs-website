@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 
@@ -20,11 +20,17 @@ export function CartDrawer() {
   const isFreeShipping = qualifiesForFreeShipping(totalItems);
   const itemsToUnlock = itemsUntilFreeShipping(totalItems);
 
+  // Fire view_cart once per drawer open (not on every items/subtotal change).
+  const lastOpenRef = useRef(false);
   useEffect(() => {
-    if (isOpen && items.length > 0) {
+    if (isOpen && !lastOpenRef.current && items.length > 0) {
       trackViewCart(items, subtotal);
     }
-  }, [isOpen, items, subtotal]);
+    lastOpenRef.current = isOpen;
+    // items/subtotal intentionally excluded from deps — we only want to fire
+    // on the open transition, not on every mutation while open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -85,17 +91,17 @@ export function CartDrawer() {
 
             {items.length === 0 ? (
               <div className="mt-8 flex flex-1 flex-col items-center justify-center rounded-[2rem] border border-dashed border-black/12 bg-white/70 px-8 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black text-white">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--brand-primary)] text-white">
                   <ShoppingBag className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 text-xl font-semibold text-black">Your cart is empty</h3>
                 <p className="mt-3 max-w-sm text-sm leading-6 text-black/60">
-                  Add a slab protector to start the checkout flow. Stripe can be activated later with environment variables.
+                  Add a slab protector to get started — buy 5 or more for free shipping Australia-wide.
                 </p>
                 <Link
                   href="/products"
                   onClick={closeCart}
-                  className="mt-6 rounded-full bg-black px-5 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5"
+                  className="mt-6 rounded-full bg-[var(--brand-primary)] px-5 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5"
                 >
                   Browse products
                 </Link>
@@ -165,14 +171,14 @@ export function CartDrawer() {
                     <span>Subtotal</span>
                     <span className="text-xl font-semibold text-black">{formatPrice(subtotal)}</span>
                   </div>
-                  <p className="mt-3 text-sm leading-6 text-black/55">
-                    Shipping and taxes are calculated during the Stripe checkout flow.
+                  <p className="mt-2 text-xs leading-5 text-black/50">
+                    Prices include 10% GST. Final shipping confirmed at checkout.
                   </p>
                   <div className="mt-5 flex flex-col gap-3">
                     <Link
                       href="/checkout"
                       onClick={closeCart}
-                      className="rounded-full bg-black px-5 py-3 text-center text-sm font-medium text-white transition hover:-translate-y-0.5"
+                      className="rounded-full bg-[var(--brand-primary)] px-5 py-3 text-center text-sm font-medium text-white transition hover:-translate-y-0.5"
                     >
                       Go to checkout
                     </Link>
