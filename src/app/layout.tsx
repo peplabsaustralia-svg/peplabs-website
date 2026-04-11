@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, Manrope } from "next/font/google";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 
@@ -55,6 +56,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${bodyFont.variable} ${headingFont.variable} ${accentFont.variable}`}>
         <Analytics />
+        <VercelAnalytics />
         <CartProvider>
           <div className="relative flex min-h-screen flex-col overflow-hidden">
             <div className="floating-orb orb-one" />
