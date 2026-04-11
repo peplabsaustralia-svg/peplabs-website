@@ -226,17 +226,19 @@ export function CheckoutContent() {
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                aria-label={`Decrease ${item.name} quantity`}
                                 className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
                               >
-                                <Minus className="h-4 w-4" />
+                                <Minus className="h-4 w-4" aria-hidden="true" />
                               </button>
-                              <span className="min-w-8 text-center text-sm font-medium text-black">{item.quantity}</span>
+                              <span className="min-w-8 text-center text-sm font-medium text-black" aria-label={`Quantity: ${item.quantity}`}>{item.quantity}</span>
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                aria-label={`Increase ${item.name} quantity`}
                                 className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
                               >
-                                <Plus className="h-4 w-4" />
+                                <Plus className="h-4 w-4" aria-hidden="true" />
                               </button>
                             </div>
                             <p className="text-base font-semibold text-black">{formatPrice(item.price * item.quantity)}</p>

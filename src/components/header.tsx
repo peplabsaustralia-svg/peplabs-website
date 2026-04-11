@@ -56,9 +56,14 @@ export function Header() {
             <button
               type="button"
               onClick={openCart}
+              aria-label={
+                isHydrated && totalItems > 0
+                  ? `Open cart (${totalItems} ${totalItems === 1 ? "item" : "items"})`
+                  : "Open cart"
+              }
               className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-2 text-sm font-medium text-black shadow-sm transition hover:bg-white/80 sm:px-4"
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Cart</span>
               {isHydrated && totalItems > 0 && (
                 <span className="rounded-full bg-[var(--gold)] px-2 py-0.5 text-xs font-semibold text-[var(--brand-primary)]">

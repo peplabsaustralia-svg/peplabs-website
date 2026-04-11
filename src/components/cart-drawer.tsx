@@ -86,9 +86,10 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={closeCart}
+                aria-label="Close cart"
                 className="rounded-full border border-black/10 p-3 text-black/70 transition hover:bg-white"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -163,19 +164,21 @@ export function CartDrawer() {
                                 <button
                                   type="button"
                                   onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                  aria-label={`Decrease ${item.name} quantity`}
                                   className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
                                 >
-                                  <Minus className="h-4 w-4" />
+                                  <Minus className="h-4 w-4" aria-hidden="true" />
                                 </button>
-                                <span className="min-w-8 text-center text-sm font-medium text-black">
+                                <span className="min-w-8 text-center text-sm font-medium text-black" aria-label={`Quantity: ${item.quantity}`}>
                                   {item.quantity}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                  aria-label={`Increase ${item.name} quantity`}
                                   className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
                                 >
-                                  <Plus className="h-4 w-4" />
+                                  <Plus className="h-4 w-4" aria-hidden="true" />
                                 </button>
                               </div>
                               <p className="text-base font-semibold text-black">
