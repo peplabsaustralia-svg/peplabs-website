@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
 import { products, siteConfig } from "@/data/site";
+import { calculateShippingAud } from "@/lib/shipping";
 
 type CheckoutRequestBody = {
   items?: Array<{
@@ -85,6 +86,14 @@ export async function POST(request: Request) {
     ),
   };
 
+  // Authoritative shipping calculation (server is the source of truth).
+  const totalQuantity = lineItems.reduce((sum, li) => sum + li.quantity, 0);
+  const shippingAmountAud = calculateShippingAud(totalQuantity);
+  const shippingDisplayName =
+    shippingAmountAud === 0
+      ? `${siteConfig.shippingLabel} (Free on 5+)`
+      : siteConfig.shippingLabel;
+
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
     success_url: `${siteUrl}/checkout?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
@@ -97,10 +106,10 @@ export async function POST(request: Request) {
         shipping_rate_data: {
           type: "fixed_amount",
           fixed_amount: {
-            amount: Math.round(siteConfig.shippingRateAud * 100),
+            amount: Math.round(shippingAmountAud * 100),
             currency: "aud",
           },
-          display_name: siteConfig.shippingLabel,
+          display_name: shippingDisplayName,
           delivery_estimate: {
             minimum: { unit: "business_day", value: 3 },
             maximum: { unit: "business_day", value: 7 },

@@ -54,7 +54,11 @@ export default function Home() {
                 Premium slab protection for PSA, Beckett, TAG, and CGC collectors who want clarity without compromise.
               </p>
 
-              <div className="relative z-10 mt-7 flex flex-col gap-3">
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[rgba(201,163,77,0.5)] bg-[rgba(201,163,77,0.16)] px-4 py-2 text-xs font-semibold text-[rgba(201,163,77,0.95)]">
+                <span>🚚 Buy 5+ · FREE shipping Australia-wide</span>
+              </div>
+
+              <div className="relative z-10 mt-5 flex flex-col gap-3">
                 <Link
                   href="/products"
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--brand-primary)] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition hover:-translate-y-0.5"
@@ -110,7 +114,11 @@ export default function Home() {
                   {siteConfig.summary}
                 </p>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[rgba(201,163,77,0.5)] bg-[rgba(201,163,77,0.16)] px-5 py-2.5 text-sm font-semibold text-[rgba(201,163,77,0.95)]">
+                  <span>🚚 Buy 5 or more · FREE shipping Australia-wide</span>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/products"
                     className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--brand-primary)] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition hover:-translate-y-0.5"

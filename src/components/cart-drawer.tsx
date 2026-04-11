@@ -8,9 +8,16 @@ import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { StripeBadge } from "@/components/stripe-badge";
 import { formatPrice } from "@/data/site";
 import { useCart } from "@/components/cart-provider";
+import {
+  itemsUntilFreeShipping,
+  qualifiesForFreeShipping,
+} from "@/lib/shipping";
 
 export function CartDrawer() {
-  const { items, subtotal, isOpen, closeCart, removeItem, updateQuantity } = useCart();
+  const { items, subtotal, totalItems, isOpen, closeCart, removeItem, updateQuantity } = useCart();
+
+  const isFreeShipping = qualifiesForFreeShipping(totalItems);
+  const itemsToUnlock = itemsUntilFreeShipping(totalItems);
 
   useEffect(() => {
     if (!isOpen) {
@@ -88,7 +95,17 @@ export function CartDrawer() {
               </div>
             ) : (
               <>
-                <div className="mt-8 flex-1 space-y-4 overflow-y-auto pr-2">
+                {isFreeShipping ? (
+                  <div className="mt-6 rounded-[1.3rem] border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
+                    🎉 Free shipping unlocked.
+                  </div>
+                ) : (
+                  <div className="mt-6 rounded-[1.3rem] border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.12)] px-4 py-3 text-sm font-medium text-[var(--brand-primary)]">
+                    🚚 Add {itemsToUnlock} more {itemsToUnlock === 1 ? "protector" : "protectors"} to unlock <span className="font-semibold">FREE shipping</span>.
+                  </div>
+                )}
+
+                <div className="mt-6 flex-1 space-y-4 overflow-y-auto pr-2">
                   {items.map((item) => (
                     <div
                       key={item.id}

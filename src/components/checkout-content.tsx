@@ -9,6 +9,11 @@ import { useCart } from "@/components/cart-provider";
 import { Reveal } from "@/components/reveal";
 import { StripeBadge } from "@/components/stripe-badge";
 import { formatPrice, siteConfig } from "@/data/site";
+import {
+  calculateShippingAud,
+  itemsUntilFreeShipping,
+  qualifiesForFreeShipping,
+} from "@/lib/shipping";
 
 const checkoutTrustPoints = [
   "Secure Stripe payment flow",
@@ -18,10 +23,14 @@ const checkoutTrustPoints = [
 
 export function CheckoutContent() {
   const searchParams = useSearchParams();
-  const { items, subtotal, removeItem, updateQuantity, clearCart } = useCart();
+  const { items, subtotal, totalItems, removeItem, updateQuantity, clearCart } = useCart();
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const hasCleared = useRef(false);
+
+  const shippingAmount = calculateShippingAud(totalItems);
+  const isFreeShipping = qualifiesForFreeShipping(totalItems);
+  const itemsToUnlock = itemsUntilFreeShipping(totalItems);
 
   const handleCheckout = async () => {
     try {
@@ -179,7 +188,19 @@ export function CheckoutContent() {
             <p className="section-kicker">Order summary</p>
             <h2 className="mt-4 text-3xl font-semibold text-black">Ready to pay</h2>
 
-            <div className="mt-8 rounded-[1.5rem] border border-black/8 bg-white/85 p-5">
+            {items.length > 0 ? (
+              isFreeShipping ? (
+                <div className="mt-6 rounded-[1.3rem] border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-medium text-emerald-900">
+                  🎉 Free shipping unlocked — nice one.
+                </div>
+              ) : (
+                <div className="mt-6 rounded-[1.3rem] border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.12)] px-5 py-3 text-sm font-medium text-[var(--brand-primary)]">
+                  🚚 Add {itemsToUnlock} more {itemsToUnlock === 1 ? "protector" : "protectors"} to unlock <span className="font-semibold">FREE shipping</span>.
+                </div>
+              )
+            ) : null}
+
+            <div className="mt-6 rounded-[1.5rem] border border-black/8 bg-white/85 p-5">
               <div className="flex items-center justify-between border-b border-black/8 pb-3 text-sm text-black/58">
                 <span>Items</span>
                 <span className="font-semibold text-black">{items.reduce((sum, item) => sum + item.quantity, 0)}</span>
@@ -190,7 +211,13 @@ export function CheckoutContent() {
               </div>
               <div className="mt-2 flex items-center justify-between text-sm text-black/58">
                 <span>Shipping</span>
-                <span>{items.length > 0 ? `${formatPrice(siteConfig.shippingRateAud)} flat rate` : "—"}</span>
+                {items.length === 0 ? (
+                  <span>—</span>
+                ) : isFreeShipping ? (
+                  <span className="font-semibold text-emerald-700">FREE</span>
+                ) : (
+                  <span>{formatPrice(siteConfig.shippingRateAud)} flat rate</span>
+                )}
               </div>
               <div className="mt-2 flex items-center justify-between text-sm text-black/58">
                 <span>Taxes</span>
@@ -199,7 +226,7 @@ export function CheckoutContent() {
               <div className="mt-4 flex items-center justify-between border-t border-black/8 pt-4">
                 <span className="text-sm text-black/58">Estimated total</span>
                 <span className="text-2xl font-semibold text-black">
-                  {formatPrice(items.length > 0 ? subtotal + siteConfig.shippingRateAud : 0)}
+                  {formatPrice(items.length > 0 ? subtotal + shippingAmount : 0)}
                 </span>
               </div>
             </div>

@@ -40,7 +40,7 @@ export const siteConfig = {
   tagline: "KEEPING YOUR PRISTINES PRISTINE",
   summary:
     "Secure your prized possessions with CardSurvive. Fits PSA, Beckett, TAG and CGC slabs with a premium display-first shell.",
-  announcement: "Australian launch pricing is live for the first CardSurvive drop.",
+  announcement: "🚚 Buy 5 or more, get FREE shipping — Australia-wide",
   shippingRegion: "Australia",
   currency: "AUD",
   supportEmail: "support@cardsurvive.com.au",
@@ -49,6 +49,7 @@ export const siteConfig = {
   shippingRateAud: 14.95,
   shippingLabel: "Standard Shipping",
   shippingEstimate: "3–7 business days",
+  freeShippingThreshold: 5,
   legalEntity: "Cardrevive Pty Ltd",
   abn: "18 697 032 803",
   gstRate: 0.1,
