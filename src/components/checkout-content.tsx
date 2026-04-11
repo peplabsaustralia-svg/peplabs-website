@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, CheckCircle2, Lock, Minus, Plus, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileText, Lock, LockKeyhole, Mail, Minus, Plus, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { useCart } from "@/components/cart-provider";
@@ -18,9 +18,26 @@ import {
 } from "@/lib/shipping";
 
 const checkoutTrustPoints = [
-  "Secure Stripe payment flow",
-  "Australia-first shipping at launch",
-  "Cart stays intact if checkout is cancelled",
+  {
+    icon: LockKeyhole,
+    title: "Encrypted payment via Stripe",
+    body: "PCI-DSS compliant checkout. Your card details never touch CardSurvive.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Covered by Australian Consumer Law",
+    body: "Statutory guarantees apply. Faulty goods are replaced, repaired or refunded.",
+  },
+  {
+    icon: FileText,
+    title: "Tax invoice emailed automatically",
+    body: `Full GST breakdown and ABN on every order (${siteConfig.abn}).`,
+  },
+  {
+    icon: Mail,
+    title: "Real support, within 1 business day",
+    body: "Any question, any order — reply goes straight to a human.",
+  },
 ];
 
 const productImageMap = new Map(products.map((p) => [p.id, p.image]));
@@ -302,13 +319,21 @@ export function CheckoutContent() {
 
             <div className="mt-6 rounded-[1.5rem] border border-black/8 bg-[rgba(255,251,244,0.85)] p-5">
               <p className="text-xs uppercase tracking-[0.2em] text-black/45">Checkout assurance</p>
-              <div className="mt-3 space-y-2 text-sm leading-7 text-black/62">
-                {checkoutTrustPoints.map((point) => (
-                  <div key={point} className="flex items-start gap-2">
-                    <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[var(--gold-strong)]" />
-                    <span>{point}</span>
-                  </div>
-                ))}
+              <div className="mt-4 space-y-4">
+                {checkoutTrustPoints.map((point) => {
+                  const Icon = point.icon;
+                  return (
+                    <div key={point.title} className="flex items-start gap-3">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[rgba(201,163,77,0.16)] text-[var(--gold-strong)]">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-black">{point.title}</p>
+                        <p className="mt-0.5 text-xs leading-6 text-black/58">{point.body}</p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
