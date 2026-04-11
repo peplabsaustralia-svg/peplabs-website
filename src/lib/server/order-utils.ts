@@ -363,7 +363,7 @@ function buildEmailShell(args: {
                       <img src="${escapeHtml(siteConfig.websiteUrl)}/cardsurvive-shield.png" alt="" width="56" height="56" style="display:block;width:56px;height:56px;" />
                     </td>
                     <td style="vertical-align:middle;">
-                      <img src="${escapeHtml(siteConfig.websiteUrl)}/cardsurvive-logo-text-only.png" alt="CardSurvive" height="40" style="display:block;height:40px;width:auto;" />
+                      <img src="${escapeHtml(siteConfig.websiteUrl)}/cardsurive-logo-text-only-navy.png" alt="CardSurvive" height="40" style="display:block;height:40px;width:auto;" />
                     </td>
                   </tr>
                 </table>
