@@ -355,9 +355,18 @@ function buildEmailShell(args: {
 
           <!-- Header -->
           <tr>
-            <td style="padding:0 0 24px 0;text-align:center;">
-              <a href="${escapeHtml(siteConfig.websiteUrl)}" style="text-decoration:none;">
-                <span style="display:inline-block;font-size:22px;font-weight:700;letter-spacing:0.08em;color:${BRAND_NAVY};">CARD<span style="color:${BRAND_GOLD};">SURVIVE</span></span>
+            <td style="padding:0 0 28px 0;text-align:center;">
+              <a href="${escapeHtml(siteConfig.websiteUrl)}" style="text-decoration:none;display:inline-block;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table;">
+                  <tr>
+                    <td style="vertical-align:middle;padding-right:12px;">
+                      <img src="${escapeHtml(siteConfig.websiteUrl)}/cardsurvive-shield.png" alt="CardSurvive" width="56" height="56" style="display:block;width:56px;height:56px;" />
+                    </td>
+                    <td style="vertical-align:middle;">
+                      <div style="font-size:30px;font-weight:800;line-height:1;letter-spacing:-0.05em;color:${BRAND_NAVY};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">cardsurvive</div>
+                    </td>
+                  </tr>
+                </table>
               </a>
             </td>
           </tr>
