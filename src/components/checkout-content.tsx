@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, FileText, Lock, LockKeyhole, Mail, Minus, Plus, ShieldCheck } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useCart } from "@/components/cart-provider";
 import { Reveal } from "@/components/reveal";
@@ -43,13 +43,47 @@ const checkoutTrustPoints = [
 
 const productImageMap = new Map(products.map((p) => [p.id, p.image]));
 
+function formatCountdown(ms: number): string {
+  if (ms <= 0) return "";
+  const totalSeconds = Math.floor(ms / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const parts: string[] = [];
+  if (days > 0) parts.push(`${days}d`);
+  if (hours > 0) parts.push(`${hours}h`);
+  if (minutes > 0) parts.push(`${minutes}m`);
+  parts.push(`${seconds}s`);
+  return parts.join(" ");
+}
+
 export function CheckoutContent() {
   const searchParams = useSearchParams();
   const { items, subtotal, totalItems, removeItem, updateQuantity, clearCart } = useCart();
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [shippingMethodId, setShippingMethodId] = useState<ShippingMethodId>("normal");
+  const [now, setNow] = useState(() => Date.now());
   const hasCleared = useRef(false);
+
+  // Tick every second so countdown timers stay live.
+  const hasLockedMethods = shippingMethods.some(
+    (m) => m.unlocksAt && new Date(m.unlocksAt).getTime() > now,
+  );
+  useEffect(() => {
+    if (!hasLockedMethods) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [hasLockedMethods]);
+
+  const isMethodLocked = useCallback(
+    (unlocksAt: string | null) => {
+      if (!unlocksAt) return false;
+      return new Date(unlocksAt).getTime() > now;
+    },
+    [now],
+  );
 
   const shippingAmount = calculateShippingAud(totalItems, shippingMethodId);
   const isFreeShipping = qualifiesForFreeShipping(totalItems, shippingMethodId);
@@ -264,17 +298,23 @@ export function CheckoutContent() {
                 <p className="text-xs uppercase tracking-[0.2em] text-black/45">Delivery method</p>
                 <div className="mt-3 space-y-2">
                   {shippingMethods.map((method) => {
+                    const locked = isMethodLocked(method.unlocksAt);
                     const isSelected = shippingMethodId === method.id;
                     const methodFree = qualifiesForFreeShipping(totalItems, method.id);
                     const methodRate = calculateShippingAud(totalItems, method.id);
+                    const remaining = method.unlocksAt
+                      ? new Date(method.unlocksAt).getTime() - now
+                      : 0;
 
                     return (
                       <label
                         key={method.id}
-                        className={`flex cursor-pointer items-start gap-3 rounded-[1.3rem] border p-4 transition ${
-                          isSelected
-                            ? "border-[var(--brand-primary)] bg-[rgba(201,163,77,0.08)]"
-                            : "border-black/8 bg-white/60 hover:border-black/16"
+                        className={`flex items-start gap-3 rounded-[1.3rem] border p-4 transition ${
+                          locked
+                            ? "cursor-not-allowed border-black/6 bg-black/[0.02] opacity-65"
+                            : isSelected
+                              ? "cursor-pointer border-[var(--brand-primary)] bg-[rgba(201,163,77,0.08)]"
+                              : "cursor-pointer border-black/8 bg-white/60 hover:border-black/16"
                         }`}
                       >
                         <input
@@ -282,6 +322,7 @@ export function CheckoutContent() {
                           name="shipping-method"
                           value={method.id}
                           checked={isSelected}
+                          disabled={locked}
                           onChange={() => setShippingMethodId(method.id)}
                           className="mt-0.5 accent-[var(--brand-primary)]"
                         />
@@ -289,7 +330,9 @@ export function CheckoutContent() {
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-sm font-semibold text-black">{method.label}</span>
                             <span className="text-sm font-semibold text-black">
-                              {methodFree ? (
+                              {locked ? (
+                                <span className="text-black/40">Coming soon</span>
+                              ) : methodFree ? (
                                 <span className="text-emerald-700">FREE</span>
                               ) : methodRate === 0 ? (
                                 "Free"
@@ -299,7 +342,13 @@ export function CheckoutContent() {
                             </span>
                           </div>
                           <p className="mt-0.5 text-xs text-black/55">{method.description}</p>
-                          <p className="mt-0.5 text-xs text-black/45">{method.estimate}</p>
+                          {locked ? (
+                            <p className="mt-1 text-xs font-medium tabular-nums text-[var(--brand-primary)]">
+                              Unlocks in {formatCountdown(remaining)}
+                            </p>
+                          ) : (
+                            <p className="mt-0.5 text-xs text-black/45">{method.estimate}</p>
+                          )}
                         </div>
                       </label>
                     );

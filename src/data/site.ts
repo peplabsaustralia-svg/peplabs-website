@@ -31,6 +31,8 @@ export type ShippingMethod = {
   minDays: number;
   maxDays: number;
   freeThreshold: number | null;
+  /** ISO date string — method is locked until this date. */
+  unlocksAt: string | null;
 };
 
 export type CollectorHighlight = {
@@ -57,7 +59,7 @@ export const siteConfig = {
   supportEmail: "support@cardsurvive.com.au",
   supportChannel: "Email-only support at launch",
   responseTime: "Replies within 1 business day",
-  shippingRateAud: 14.95,
+  shippingRateAud: 9.99,
   shippingLabel: "Standard Shipping",
   shippingEstimate: "3–7 business days",
   freeShippingThreshold: 5,
@@ -71,32 +73,35 @@ export const shippingMethods: ShippingMethod[] = [
   {
     id: "pickup",
     label: "Pickup",
-    description: "Collect from our location in Brisbane",
+    description: "493A Forest Road, Penshurst NSW 2222",
     rateAud: 0,
     estimate: "Ready within 1–2 business days",
     minDays: 1,
     maxDays: 2,
     freeThreshold: null,
+    unlocksAt: "2026-05-25T00:00:00+10:00",
   },
   {
     id: "normal",
     label: "Standard Post",
     description: "Australia Post regular delivery",
-    rateAud: 14.95,
+    rateAud: 9.99,
     estimate: "3–7 business days",
     minDays: 3,
     maxDays: 7,
     freeThreshold: 5,
+    unlocksAt: null,
   },
   {
     id: "express",
     label: "Express Post",
     description: "Australia Post express delivery",
-    rateAud: 24.95,
+    rateAud: 14.99,
     estimate: "1–3 business days",
     minDays: 1,
     maxDays: 3,
     freeThreshold: null,
+    unlocksAt: null,
   },
 ];
 
