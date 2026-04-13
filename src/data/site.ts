@@ -22,6 +22,17 @@ export type FaqItem = {
   answer: string;
 };
 
+export type ShippingMethod = {
+  id: "pickup" | "normal" | "express";
+  label: string;
+  description: string;
+  rateAud: number;
+  estimate: string;
+  minDays: number;
+  maxDays: number;
+  freeThreshold: number | null;
+};
+
 export type CollectorHighlight = {
   title: string;
   body: string;
@@ -55,6 +66,39 @@ export const siteConfig = {
   gstRate: 0.1,
   websiteUrl: "https://www.cardsurvive.com.au",
 };
+
+export const shippingMethods: ShippingMethod[] = [
+  {
+    id: "pickup",
+    label: "Pickup",
+    description: "Collect from our location in Brisbane",
+    rateAud: 0,
+    estimate: "Ready within 1–2 business days",
+    minDays: 1,
+    maxDays: 2,
+    freeThreshold: null,
+  },
+  {
+    id: "normal",
+    label: "Standard Post",
+    description: "Australia Post regular delivery",
+    rateAud: 14.95,
+    estimate: "3–7 business days",
+    minDays: 3,
+    maxDays: 7,
+    freeThreshold: 5,
+  },
+  {
+    id: "express",
+    label: "Express Post",
+    description: "Australia Post express delivery",
+    rateAud: 24.95,
+    estimate: "1–3 business days",
+    minDays: 1,
+    maxDays: 3,
+    freeThreshold: null,
+  },
+];
 
 export const collectorPromises = [
   {

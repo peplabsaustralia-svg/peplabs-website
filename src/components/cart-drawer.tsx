@@ -114,11 +114,11 @@ export function CartDrawer() {
               <>
                 {isFreeShipping ? (
                   <div className="mt-6 rounded-[1.3rem] border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
-                    🎉 Free shipping unlocked.
+                    Free standard post unlocked. Pickup and express also available at checkout.
                   </div>
                 ) : (
                   <div className="mt-6 rounded-[1.3rem] border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.12)] px-4 py-3 text-sm font-medium text-[var(--brand-primary)]">
-                    🚚 Add {itemsToUnlock} more {itemsToUnlock === 1 ? "protector" : "protectors"} to unlock <span className="font-semibold">FREE shipping</span>.
+                    Add {itemsToUnlock} more {itemsToUnlock === 1 ? "protector" : "protectors"} to unlock <span className="font-semibold">FREE standard post</span>. Pickup and express also available.
                   </div>
                 )}
 

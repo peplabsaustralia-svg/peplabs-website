@@ -9,9 +9,10 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { Reveal } from "@/components/reveal";
 import { StripeBadge } from "@/components/stripe-badge";
-import { formatPrice, products, siteConfig } from "@/data/site";
+import { formatPrice, products, shippingMethods, siteConfig } from "@/data/site";
 import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 import {
+  type ShippingMethodId,
   calculateShippingAud,
   itemsUntilFreeShipping,
   qualifiesForFreeShipping,
@@ -47,11 +48,12 @@ export function CheckoutContent() {
   const { items, subtotal, totalItems, removeItem, updateQuantity, clearCart } = useCart();
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const [shippingMethodId, setShippingMethodId] = useState<ShippingMethodId>("normal");
   const hasCleared = useRef(false);
 
-  const shippingAmount = calculateShippingAud(totalItems);
-  const isFreeShipping = qualifiesForFreeShipping(totalItems);
-  const itemsToUnlock = itemsUntilFreeShipping(totalItems);
+  const shippingAmount = calculateShippingAud(totalItems, shippingMethodId);
+  const isFreeShipping = qualifiesForFreeShipping(totalItems, shippingMethodId);
+  const itemsToUnlock = itemsUntilFreeShipping(totalItems, shippingMethodId);
 
   const handleCheckout = async () => {
     try {
@@ -70,6 +72,7 @@ export function CheckoutContent() {
             productId: item.id,
             quantity: item.quantity,
           })),
+          shippingMethod: shippingMethodId,
         }),
       });
 
@@ -257,15 +260,61 @@ export function CheckoutContent() {
             <h2 className="mt-4 text-3xl font-semibold text-black">Ready to pay</h2>
 
             {items.length > 0 ? (
-              isFreeShipping ? (
-                <div className="mt-6 rounded-[1.3rem] border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-medium text-emerald-900">
-                  🎉 Free shipping unlocked — nice one.
+              <div className="mt-6">
+                <p className="text-xs uppercase tracking-[0.2em] text-black/45">Delivery method</p>
+                <div className="mt-3 space-y-2">
+                  {shippingMethods.map((method) => {
+                    const isSelected = shippingMethodId === method.id;
+                    const methodFree = qualifiesForFreeShipping(totalItems, method.id);
+                    const methodRate = calculateShippingAud(totalItems, method.id);
+
+                    return (
+                      <label
+                        key={method.id}
+                        className={`flex cursor-pointer items-start gap-3 rounded-[1.3rem] border p-4 transition ${
+                          isSelected
+                            ? "border-[var(--brand-primary)] bg-[rgba(201,163,77,0.08)]"
+                            : "border-black/8 bg-white/60 hover:border-black/16"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="shipping-method"
+                          value={method.id}
+                          checked={isSelected}
+                          onChange={() => setShippingMethodId(method.id)}
+                          className="mt-0.5 accent-[var(--brand-primary)]"
+                        />
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-semibold text-black">{method.label}</span>
+                            <span className="text-sm font-semibold text-black">
+                              {methodFree ? (
+                                <span className="text-emerald-700">FREE</span>
+                              ) : methodRate === 0 ? (
+                                "Free"
+                              ) : (
+                                formatPrice(methodRate)
+                              )}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-black/55">{method.description}</p>
+                          <p className="mt-0.5 text-xs text-black/45">{method.estimate}</p>
+                        </div>
+                      </label>
+                    );
+                  })}
                 </div>
-              ) : (
-                <div className="mt-6 rounded-[1.3rem] border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.12)] px-5 py-3 text-sm font-medium text-[var(--brand-primary)]">
-                  🚚 Add {itemsToUnlock} more {itemsToUnlock === 1 ? "protector" : "protectors"} to unlock <span className="font-semibold">FREE shipping</span>.
-                </div>
-              )
+                {itemsToUnlock !== null && itemsToUnlock > 0 ? (
+                  <div className="mt-3 rounded-[1.3rem] border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.12)] px-5 py-3 text-sm font-medium text-[var(--brand-primary)]">
+                    Add {itemsToUnlock} more {itemsToUnlock === 1 ? "protector" : "protectors"} to unlock <span className="font-semibold">FREE standard post</span>.
+                  </div>
+                ) : isFreeShipping ? (
+                  <div className="mt-3 rounded-[1.3rem] border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-medium text-emerald-900">
+                    Free standard post unlocked.
+                  </div>
+                ) : null}
+              </div>
             ) : null}
 
             <div className="mt-6 rounded-[1.5rem] border border-black/8 bg-white/85 p-5">
@@ -278,13 +327,13 @@ export function CheckoutContent() {
                 <span className="font-semibold text-black">{formatPrice(subtotal)}</span>
               </div>
               <div className="mt-2 flex items-center justify-between text-sm text-black/58">
-                <span>Shipping</span>
+                <span>Shipping ({shippingMethods.find((m) => m.id === shippingMethodId)?.label})</span>
                 {items.length === 0 ? (
                   <span>—</span>
-                ) : isFreeShipping ? (
+                ) : shippingAmount === 0 ? (
                   <span className="font-semibold text-emerald-700">FREE</span>
                 ) : (
-                  <span>{formatPrice(siteConfig.shippingRateAud)} flat rate</span>
+                  <span>{formatPrice(shippingAmount)}</span>
                 )}
               </div>
               <div className="mt-2 flex items-center justify-between text-sm text-black/58">

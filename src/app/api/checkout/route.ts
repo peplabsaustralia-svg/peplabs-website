@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
-import { products, siteConfig } from "@/data/site";
-import { calculateShippingAud } from "@/lib/shipping";
+import { products, shippingMethods, siteConfig } from "@/data/site";
+import { type ShippingMethodId, calculateShippingAud, getShippingMethod } from "@/lib/shipping";
 
 type CheckoutRequestBody = {
   items?: Array<{
     productId: string;
     quantity: number;
   }>;
+  shippingMethod?: ShippingMethodId;
 };
 
 const productMap = new Map(products.map((product) => [product.id, product]));
@@ -88,19 +89,25 @@ export async function POST(request: Request) {
 
   // Authoritative shipping calculation (server is the source of truth).
   const totalQuantity = lineItems.reduce((sum, li) => sum + li.quantity, 0);
-  const shippingAmountAud = calculateShippingAud(totalQuantity);
-  const shippingDisplayName =
-    shippingAmountAud === 0
-      ? `${siteConfig.shippingLabel} (Free on 5+)`
-      : siteConfig.shippingLabel;
 
-  const session = await stripe.checkout.sessions.create({
+  const validMethodIds: ShippingMethodId[] = ["pickup", "normal", "express"];
+  const methodId: ShippingMethodId = validMethodIds.includes(body.shippingMethod as ShippingMethodId)
+    ? (body.shippingMethod as ShippingMethodId)
+    : "normal";
+  const method = getShippingMethod(methodId);
+
+  const shippingAmountAud = calculateShippingAud(totalQuantity, methodId);
+  const shippingDisplayName =
+    shippingAmountAud === 0 && method.freeThreshold !== null
+      ? `${method.label} (Free on ${method.freeThreshold}+)`
+      : method.label;
+
+  metadata.shipping_method = methodId;
+
+  const sessionOptions: Stripe.Checkout.SessionCreateParams = {
     mode: "payment",
     success_url: `${siteUrl}/checkout?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${siteUrl}/checkout?checkout=cancelled`,
-    shipping_address_collection: {
-      allowed_countries: ["AU"],
-    },
     shipping_options: [
       {
         shipping_rate_data: {
@@ -111,15 +118,24 @@ export async function POST(request: Request) {
           },
           display_name: shippingDisplayName,
           delivery_estimate: {
-            minimum: { unit: "business_day", value: 3 },
-            maximum: { unit: "business_day", value: 7 },
+            minimum: { unit: "business_day", value: method.minDays },
+            maximum: { unit: "business_day", value: method.maxDays },
           },
         },
       },
     ],
     metadata,
     line_items: lineItems,
-  });
+  };
+
+  // Only collect shipping address for posted orders, not pickup.
+  if (methodId !== "pickup") {
+    sessionOptions.shipping_address_collection = {
+      allowed_countries: ["AU"],
+    };
+  }
+
+  const session = await stripe.checkout.sessions.create(sessionOptions);
 
   if (!session.url) {
     return NextResponse.json({ error: "Stripe did not return a checkout URL." }, { status: 500 });
