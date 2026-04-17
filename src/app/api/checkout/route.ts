@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { Client, Environment } from "square";
+import { ApiError, Client, Environment } from "square";
 
 import { products } from "@/data/site";
 import { type ShippingMethodId, calculateShippingAud, getShippingMethod } from "@/lib/shipping";
@@ -142,6 +142,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ url });
   } catch (error) {
     console.error("[checkout] Square error:", error);
+
+    if (error instanceof ApiError) {
+      const squareErrors = error.result?.errors ?? [];
+      const details = squareErrors
+        .map((e) => `${e.category}/${e.code}${e.field ? ` @${e.field}` : ""}: ${e.detail ?? ""}`)
+        .join("; ");
+      console.error("[checkout] Square API details:", JSON.stringify(squareErrors, null, 2));
+      return NextResponse.json(
+        {
+          error: `Square checkout failed: ${details || error.message}`,
+          squareErrors,
+        },
+        { status: 502 },
+      );
+    }
+
     const message = error instanceof Error ? error.message : "Unknown Square error.";
     return NextResponse.json({ error: `Square checkout failed: ${message}` }, { status: 502 });
   }
