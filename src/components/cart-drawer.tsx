@@ -194,11 +194,11 @@ export function CartDrawer() {
 
                 <div className="mt-6 rounded-[2rem] border border-black/8 bg-white/85 p-6 shadow-[0_24px_60px_rgba(15,23,42,0.08)]">
                   <div className="flex items-center justify-between text-sm text-black/55">
-                    <span>Subtotal</span>
+                    <span>Subtotal (ex GST)</span>
                     <span className="text-xl font-semibold text-black">{formatPrice(subtotal)}</span>
                   </div>
                   <p className="mt-2 text-xs leading-5 text-black/50">
-                    Prices include 10% GST. Final shipping confirmed at checkout.
+                    Prices shown ex GST. 10% GST and final shipping applied at checkout.
                   </p>
                   <div className="mt-5 flex flex-col gap-3">
                     <Link

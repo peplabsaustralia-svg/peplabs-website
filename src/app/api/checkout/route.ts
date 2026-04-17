@@ -89,7 +89,8 @@ export async function POST(request: Request) {
             amount: dollarsToBigInt(shippingAmountAud),
             currency: "AUD" as const,
           },
-          calculationPhase: "TOTAL_PHASE" as const,
+          calculationPhase: "SUBTOTAL_PHASE" as const,
+          taxable: true,
         },
       ]
     : undefined;
@@ -115,6 +116,14 @@ export async function POST(request: Request) {
         locationId,
         lineItems: lineItems.map(({ productId: _pid, ...li }) => li),
         serviceCharges,
+        taxes: [
+          {
+            name: "GST",
+            percentage: "10",
+            type: "ADDITIVE",
+            scope: "ORDER",
+          },
+        ],
         metadata: {
           shipping_method: methodId,
           order_items: orderManifest,

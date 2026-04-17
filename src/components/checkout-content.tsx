@@ -134,9 +134,9 @@ export function CheckoutContent() {
     // Snapshot totals before clearing — GA needs the cart data for the purchase event.
     if (items.length > 0 && sessionId) {
       const gstRate = siteConfig.gstRate;
-      const totalIncGst = subtotal + shippingAmount;
-      // GST extraction from a GST-inclusive total: total × gstRate / (1 + gstRate).
-      const tax = totalIncGst * (gstRate / (1 + gstRate));
+      const exGstTotal = subtotal + shippingAmount;
+      const tax = exGstTotal * gstRate; // GST added on top of ex-GST prices
+      const totalIncGst = exGstTotal + tax;
 
       trackPurchase({
         transactionId: sessionId,
@@ -372,7 +372,7 @@ export function CheckoutContent() {
                 <span className="font-semibold text-black">{items.reduce((sum, item) => sum + item.quantity, 0)}</span>
               </div>
               <div className="mt-3 flex items-center justify-between text-sm text-black/58">
-                <span>Subtotal</span>
+                <span>Subtotal (ex GST)</span>
                 <span className="font-semibold text-black">{formatPrice(subtotal)}</span>
               </div>
               <div className="mt-2 flex items-center justify-between text-sm text-black/58">
@@ -387,12 +387,18 @@ export function CheckoutContent() {
               </div>
               <div className="mt-2 flex items-center justify-between text-sm text-black/58">
                 <span>GST (10%)</span>
-                <span>Included</span>
+                <span>
+                  {items.length === 0
+                    ? "—"
+                    : formatPrice((subtotal + shippingAmount) * siteConfig.gstRate)}
+                </span>
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-black/8 pt-4">
-                <span className="text-sm text-black/58">Estimated total</span>
+                <span className="text-sm text-black/58">Total (inc GST)</span>
                 <span className="text-2xl font-semibold text-black">
-                  {formatPrice(items.length > 0 ? subtotal + shippingAmount : 0)}
+                  {formatPrice(
+                    items.length > 0 ? (subtotal + shippingAmount) * (1 + siteConfig.gstRate) : 0,
+                  )}
                 </span>
               </div>
             </div>

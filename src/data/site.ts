@@ -346,6 +346,27 @@ export const products: Product[] = [
     tone: "rgba(212, 175, 55, 0.34)",
     category: "Tissue research",
   },
+  {
+    id: "injection-kit",
+    name: "Injection Kit",
+    price: 2.00,
+    fit: "Syringe + alcohol wipes",
+    description:
+      "Companion research-supply pack: one sterile syringe and alcohol prep wipes. Sold as a consumable add-on for handling and reconstitution research workflows alongside lyophilised vials. For laboratory and research use only.",
+    features: [
+      "1× sterile syringe",
+      "Alcohol prep wipes",
+      "Sealed and single-use",
+      "Dispatched with every peptide order",
+    ],
+    dimensions: "Sealed research-supply pack containing one syringe and alcohol wipes.",
+    shipping: "Australia-wide shipping",
+    image: "/peplabs-injection-kit.png",
+    assetPrompt:
+      "Premium studio render of a sealed PepLabs injection kit pack — syringe and alcohol wipes, black and gold branding, lab lighting.",
+    tone: "rgba(167, 121, 32, 0.30)",
+    category: "Supplies",
+  },
 ];
 
 export const collectorHighlights: CollectorHighlight[] = [
