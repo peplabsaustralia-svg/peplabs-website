@@ -111,6 +111,7 @@ export async function POST(request: Request) {
   };
   let totalAmount = payment.amount_money?.amount ?? 0;
   let shippingAmount = 0;
+  let taxAmount = 0;
   const currency = (payment.amount_money?.currency ?? "aud").toLowerCase();
 
   try {
@@ -134,6 +135,9 @@ export async function POST(request: Request) {
       }
       if (order.totalServiceChargeMoney?.amount) {
         shippingAmount = Number(order.totalServiceChargeMoney.amount);
+      }
+      if (order.totalTaxMoney?.amount) {
+        taxAmount = Number(order.totalTaxMoney.amount);
       }
 
       // Shipping address comes from the first fulfillment recipient.
@@ -172,6 +176,7 @@ export async function POST(request: Request) {
     items,
     totalAmount,
     shippingAmount,
+    taxAmount,
     currency,
     shippingName,
     address,

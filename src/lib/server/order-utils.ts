@@ -19,8 +19,9 @@ type OrderAddress = {
 type OrderEmailData = {
   reference: string;
   items: OrderItem[];
-  totalAmount: number; // cents incl GST
-  shippingAmount: number; // cents incl GST
+  totalAmount: number; // cents incl GST (Square total_money)
+  shippingAmount: number; // cents ex GST (Square total_service_charge_money)
+  taxAmount?: number; // cents GST portion (Square total_tax_money); optional for back-compat
   currency: string;
   shippingName: string;
   address: OrderAddress;
@@ -166,23 +167,31 @@ type OrderTotals = {
 };
 
 function calculateTotals(data: OrderEmailData): OrderTotals {
-  const subtotalInc = data.totalAmount - data.shippingAmount;
-  const shippingInc = data.shippingAmount;
   const totalInc = data.totalAmount;
+  // Square's total_service_charge_money is pre-tax; items_ex = total_inc − tax − shipping_ex.
+  const shippingEx = data.shippingAmount;
 
-  const gstOnItems = extractGst(subtotalInc);
-  const gstOnShipping = extractGst(shippingInc);
-  const totalGst = gstOnItems + gstOnShipping;
+  let totalGst: number;
+  if (typeof data.taxAmount === "number") {
+    totalGst = data.taxAmount; // authoritative — from Square's total_tax_money
+  } else {
+    // Fallback: back-calculate GST as total × 1/11 (valid for 10% additive GST).
+    totalGst = extractGst(totalInc);
+  }
+
+  const subtotalEx = Math.max(0, totalInc - totalGst - shippingEx);
+  const gstOnShipping = Math.round(shippingEx * 0.1);
+  const gstOnItems = Math.max(0, totalGst - gstOnShipping);
 
   return {
-    subtotalInc,
-    shippingInc,
+    subtotalInc: subtotalEx + gstOnItems,
+    shippingInc: shippingEx + gstOnShipping,
     totalInc,
     gstOnItems,
     gstOnShipping,
     totalGst,
-    subtotalEx: subtotalInc - gstOnItems,
-    shippingEx: shippingInc - gstOnShipping,
+    subtotalEx,
+    shippingEx,
     totalEx: totalInc - totalGst,
   };
 }
@@ -453,7 +462,7 @@ export function buildCustomerEmailHtml(data: OrderEmailData): string {
     ${buildTotalsHtml(totals)}
 
     <p style="margin:24px 0 0 0;font-size:12px;color:${TEXT_MUTED};line-height:1.6;">
-      All prices include 10% GST. This is a tax invoice.
+      Prices shown ex GST; 10% GST added as a separate line. This is a tax invoice.
     </p>
 
     ${shippingBlock}
