@@ -31,4 +31,3 @@ next-env.d.ts
 
 # Claude Code / agent state
 .claude/
-SITE_IMPROVEMENT_PLAN.md

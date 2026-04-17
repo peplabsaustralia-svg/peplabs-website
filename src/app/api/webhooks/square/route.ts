@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { SquareClient, SquareEnvironment } from "square";
+import { Client, Environment } from "square";
 
 import { getEmailDeliveryConfig } from "@/lib/server/form-config";
 import { sendEmailViaResend } from "@/lib/server/form-delivery";
@@ -94,9 +94,9 @@ export async function POST(request: Request) {
   }
 
   // Fetch the full order so we can read our embedded metadata + shipping details.
-  const client = new SquareClient({
-    token: accessToken,
-    environment: environmentSetting === "production" ? SquareEnvironment.Production : SquareEnvironment.Sandbox,
+  const client = new Client({
+    accessToken,
+    environment: environmentSetting === "production" ? Environment.Production : Environment.Sandbox,
   });
 
   let items: OrderItem[] = [];
@@ -114,8 +114,8 @@ export async function POST(request: Request) {
   const currency = (payment.amount_money?.currency ?? "aud").toLowerCase();
 
   try {
-    const orderResponse = await client.orders.get({ orderId: payment.order_id });
-    const order = orderResponse.order;
+    const orderResponse = await client.ordersApi.retrieveOrder(payment.order_id);
+    const order = orderResponse.result.order;
 
     if (order) {
       // Parse items from our embedded metadata (set at checkout time).

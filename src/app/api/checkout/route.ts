@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { SquareClient, SquareEnvironment } from "square";
+import { Client, Environment } from "square";
 
 import { products } from "@/data/site";
 import { type ShippingMethodId, calculateShippingAud, getShippingMethod } from "@/lib/shipping";
@@ -50,6 +50,7 @@ export async function POST(request: Request) {
       }
 
       return {
+        productId: product.id,
         name: product.name,
         note: product.fit,
         quantity: String(item.quantity),
@@ -57,8 +58,6 @@ export async function POST(request: Request) {
           amount: dollarsToBigInt(product.price),
           currency: "AUD" as const,
         },
-        // We track the internal id in a metadata-style field carried via the name/note.
-        productId: product.id,
       };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
@@ -68,7 +67,6 @@ export async function POST(request: Request) {
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || new URL(request.url).origin;
-
   const totalQuantity = lineItems.reduce((sum, li) => sum + Number(li.quantity), 0);
 
   const validMethodIds: ShippingMethodId[] = ["normal", "express"];
@@ -83,7 +81,6 @@ export async function POST(request: Request) {
       ? `${method.label} (Free on ${method.freeThreshold}+)`
       : method.label;
 
-  // Square represents shipping as a service charge line on the order.
   const serviceCharges = shippingAmountAud > 0
     ? [
         {
@@ -95,14 +92,13 @@ export async function POST(request: Request) {
           calculationPhase: "TOTAL_PHASE" as const,
         },
       ]
-    : [];
+    : undefined;
 
-  const client = new SquareClient({
-    token: accessToken,
-    environment: environmentSetting === "production" ? SquareEnvironment.Production : SquareEnvironment.Sandbox,
+  const client = new Client({
+    accessToken,
+    environment: environmentSetting === "production" ? Environment.Production : Environment.Sandbox,
   });
 
-  // Embed the cart manifest in the payment link's description so it flows through to the order.
   const orderManifest = JSON.stringify(
     lineItems.map((li) => ({
       id: li.productId,
@@ -113,12 +109,12 @@ export async function POST(request: Request) {
   );
 
   try {
-    const response = await client.checkout.paymentLinks.create({
+    const response = await client.checkoutApi.createPaymentLink({
       idempotencyKey: randomUUID(),
       order: {
         locationId,
         lineItems: lineItems.map(({ productId: _pid, ...li }) => li),
-        serviceCharges: serviceCharges.length ? serviceCharges : undefined,
+        serviceCharges,
         metadata: {
           shipping_method: methodId,
           order_items: orderManifest,
@@ -137,7 +133,7 @@ export async function POST(request: Request) {
       },
     });
 
-    const url = response.paymentLink?.url;
+    const url = response.result.paymentLink?.url;
 
     if (!url) {
       return NextResponse.json({ error: "Square did not return a checkout URL." }, { status: 500 });
