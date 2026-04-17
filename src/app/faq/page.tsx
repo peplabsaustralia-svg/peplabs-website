@@ -5,19 +5,19 @@ import { Reveal } from "@/components/reveal";
 import { faqs } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Collector FAQ for Fit, Shipping and Checkout",
+  title: "Researcher FAQ — Purity, Storage, Shipping and Checkout",
   description:
-    "Read CardSurvive answers on slab fit, shipping scope, payment security, wholesale enquiries, and support response times before ordering.",
+    "Read PepLabs answers on peptide purity, certificates of analysis, storage, shipping, payment security, bulk research enquiries, and support response times.",
   keywords: [
-    "CardSurvive FAQ",
-    "slab protector FAQ",
-    "graded card shipping Australia",
+    "PepLabs FAQ",
+    "research peptide FAQ",
+    "peptide shipping Australia",
     "secure checkout FAQ",
   ],
   openGraph: {
-    title: "Collector FAQ for Fit, Shipping and Checkout",
+    title: "Researcher FAQ — Purity, Storage, Shipping and Checkout",
     description:
-      "Find clear answers about CardSurvive fit, protection, shipping, and checkout before you order.",
+      "Find clear answers about PepLabs purity, storage, shipping, and checkout before you order.",
   },
 };
 
@@ -28,10 +28,10 @@ export default function FaqPage() {
         <Reveal>
           <p className="section-kicker">FAQ</p>
           <h1 className="display-title mt-4 max-w-4xl text-3xl text-black md:text-6xl">
-            Clear answers for collectors before they reach checkout.
+            Clear answers for researchers before they reach checkout.
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-black/65 md:text-lg">
-            Everything buyers usually ask before ordering: fit, protection, checkout security, shipping scope, and support response times.
+            Everything researchers usually ask before ordering: purity, storage, certificates of analysis, shipping scope, checkout security, and support response times.
           </p>
         </Reveal>
       </section>
@@ -56,21 +56,21 @@ export default function FaqPage() {
               Need more detail?
             </p>
             <h2 className="display-title mt-4 max-w-3xl text-4xl text-white md:text-5xl">
-              Still deciding on fit or placing a larger order?
+              Still deciding on a vial or planning a larger research order?
             </h2>
             <p className="mt-5 max-w-3xl text-base leading-8 text-white/76">
-              Reach out and we can help you choose the right fit profile or talk through larger quantity options.
+              Reach out and we can help you review CoAs or discuss bulk institutional options.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[var(--brand-primary)] transition hover:-translate-y-0.5"
+                className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-white px-5 py-3 text-sm font-semibold text-[var(--brand-primary)] transition hover:-translate-y-0.5"
               >
-                Contact CardSurvive
+                Contact PepLabs
               </Link>
               <Link
                 href="/products"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
               >
                 Review products
               </Link>

@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     from: config.from,
     to: config.to,
     replyTo: data.email,
-    subject: `[CardSurvive Contact] ${data.subject}`,
+    subject: `[PepLabs Contact] ${data.subject}`,
     text: [
       "New contact submission",
       "",
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       `Email: ${data.email}`,
       `Topic: ${data.topic}`,
       `Order number: ${data.orderNumber ?? "N/A"}`,
-      `Slab type: ${data.slabType ?? "N/A"}`,
+      `Product: ${data.slabType ?? "N/A"}`,
       "",
       "Message:",
       data.message,

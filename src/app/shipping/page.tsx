@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Shipping Policy | CardSurvive",
+  title: "Shipping Policy | PepLabs",
   description:
-    "Shipping timeframes, dispatch expectations, and delivery information for CardSurvive orders.",
+    "Shipping timeframes, dispatch expectations, and delivery information for PepLabs orders.",
 };
 
 export default function ShippingPage() {
@@ -18,7 +18,7 @@ export default function ShippingPage() {
         </h1>
         <p className="mt-5 max-w-3xl text-base leading-8 text-black/65">
           This policy outlines dispatch timing, delivery expectations, and shipping responsibilities
-          for CardSurvive orders.
+          for PepLabs orders.
         </p>
       </section>
 
@@ -29,7 +29,7 @@ export default function ShippingPage() {
           <div>
             <h2 className="text-xl font-semibold text-black">1. Shipping region</h2>
             <p className="mt-3 text-sm leading-7 text-black/62 md:text-base">
-              Launch shipping is currently focused on {siteConfig.shippingRegion}. If international
+              Shipping is currently focused on {siteConfig.shippingRegion}. If international
               shipping opens, this page will be updated.
             </p>
           </div>

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | CardSurvive",
+  title: "Terms of Service | PepLabs",
   description:
-    "Terms that apply to purchases and use of the CardSurvive website and products.",
+    "Terms that apply to purchases and use of the PepLabs website and products.",
 };
 
 export default function TermsPage() {
@@ -18,7 +18,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p className="mt-5 max-w-3xl text-base leading-8 text-black/65">
-          These terms govern your use of the CardSurvive website and the purchase of our products.
+          These terms govern your use of the PepLabs website and the purchase of our products.
           By using this site or placing an order, you agree to these Terms of Service.
         </p>
       </section>
@@ -65,7 +65,7 @@ export default function TermsPage() {
           <div>
             <h2 className="text-xl font-semibold text-black">5. Payments</h2>
             <p className="mt-3 text-sm leading-7 text-black/62 md:text-base">
-              Payments are processed through Stripe. By placing an order, you confirm you are authorised
+              Payments are processed through Square. By placing an order, you confirm you are authorised
               to use the selected payment method and that the billing details provided are accurate.
             </p>
           </div>
@@ -97,7 +97,7 @@ export default function TermsPage() {
             <h2 className="text-xl font-semibold text-black">8. Intellectual property</h2>
             <p className="mt-3 text-sm leading-7 text-black/62 md:text-base">
               Content on this website, including branding, text, graphics, and media, is owned by or
-              licensed to CardSurvive and must not be copied or used without permission except where
+              licensed to PepLabs and must not be copied or used without permission except where
               permitted by law.
             </p>
           </div>

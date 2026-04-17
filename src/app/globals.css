@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f1e3;
-  --foreground: #0f3358;
-  --muted: #5a7088;
-  --line: rgba(15, 51, 88, 0.12);
-  --surface: rgba(255, 250, 241, 0.74);
-  --surface-strong: rgba(255, 250, 241, 0.9);
-  --highlight: rgba(201, 163, 77, 0.18);
-  --brand-primary: #0f3358;
-  --brand-primary-strong: #0a2642;
-  --gold: #c9a34d;
+  --background: #f5f1ea;
+  --foreground: #0a0a0a;
+  --muted: #55524c;
+  --line: rgba(10, 10, 10, 0.12);
+  --surface: rgba(255, 252, 246, 0.78);
+  --surface-strong: rgba(255, 252, 246, 0.94);
+  --highlight: rgba(212, 175, 55, 0.18);
+  --brand-primary: #0a0a0a;
+  --brand-primary-strong: #000000;
+  --gold: #d4af37;
   --gold-strong: #a77920;
-  --shadow: 0 32px 90px rgba(10, 39, 66, 0.14);
+  --shadow: 0 32px 90px rgba(0, 0, 0, 0.18);
   --color-black: var(--brand-primary);
   --color-white: #fffaf0;
 }
@@ -29,11 +29,15 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(circle at top left, rgba(66, 107, 167, 0.36), transparent 26%),
-    radial-gradient(circle at 78% 16%, rgba(201, 163, 77, 0.28), transparent 22%),
-    linear-gradient(180deg, #fbf8f1 0%, #efe7d5 100%);
+    radial-gradient(circle at top left, rgba(212, 175, 55, 0.24), transparent 26%),
+    radial-gradient(circle at 78% 16%, rgba(212, 175, 55, 0.22), transparent 22%),
+    linear-gradient(180deg, #faf6ee 0%, #ece4cf 100%);
   color: var(--foreground);
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-feature-settings: "ss01", "ss02", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.005em;
 }
 
 a {
@@ -54,7 +58,7 @@ a {
 }
 
 button.bg-black:disabled {
-  background-color: rgba(15, 51, 88, 0.35) !important;
+  background-color: rgba(10, 10, 10, 0.35) !important;
 }
 
 button,
@@ -64,7 +68,7 @@ textarea {
 }
 
 ::selection {
-  background: rgba(201, 163, 77, 0.3);
+  background: rgba(212, 175, 55, 0.32);
 }
 
 .page-shell {
@@ -75,7 +79,7 @@ textarea {
 .glass-panel {
   border: 1px solid var(--line);
   border-radius: 2rem;
-  background: linear-gradient(180deg, rgba(255, 251, 244, 0.86), rgba(240, 245, 251, 0.68));
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.9), rgba(248, 242, 228, 0.72));
   box-shadow: var(--shadow);
   backdrop-filter: blur(24px);
 }
@@ -85,21 +89,26 @@ textarea {
   font-weight: 700;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: rgba(167, 121, 32, 0.92);
+  color: rgba(167, 121, 32, 0.95);
 }
 
 .display-title {
-  font-family: var(--font-heading), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.045em;
+  font-family: var(--font-heading), "Times New Roman", serif;
+  font-weight: 420;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
   text-wrap: balance;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  font-feature-settings: "ss01", "ss02";
 }
 
 .accent-word {
-  font-family: var(--font-accent), serif;
+  font-family: var(--font-accent), "Times New Roman", serif;
   font-style: italic;
   font-weight: 400;
   color: var(--gold);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  letter-spacing: -0.015em;
 }
 
 .placeholder-panel {
@@ -110,7 +119,7 @@ textarea {
   border-radius: 2rem;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 24px 60px rgba(15, 23, 42, 0.08);
+    0 24px 60px rgba(0, 0, 0, 0.12);
 }
 
 .placeholder-panel::after {
@@ -120,7 +129,7 @@ textarea {
   bottom: -22%;
   left: 16%;
   height: 180px;
-  background: linear-gradient(90deg, rgba(255, 244, 210, 0.92), transparent);
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.5), transparent);
   filter: blur(18px);
   opacity: 0.8;
   transform: rotate(-14deg);
@@ -128,10 +137,10 @@ textarea {
 
 .input-shell {
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 250, 241, 0.82);
+  border-radius: 10px;
+  background: rgba(255, 252, 246, 0.86);
   padding: 0.95rem 1.15rem;
-  box-shadow: 0 14px 36px rgba(10, 39, 66, 0.08);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
 }
 
 .input-shell textarea {
@@ -143,7 +152,7 @@ textarea {
   z-index: 0;
   border-radius: 999px;
   filter: blur(70px);
-  opacity: 0.55;
+  opacity: 0.45;
   pointer-events: none;
   animation: drift 16s ease-in-out infinite;
 }
@@ -153,7 +162,7 @@ textarea {
   left: -4rem;
   width: 18rem;
   height: 18rem;
-  background: rgba(74, 113, 171, 0.64);
+  background: rgba(10, 10, 10, 0.35);
 }
 
 .orb-two {
@@ -162,7 +171,7 @@ textarea {
   width: 20rem;
   height: 20rem;
   animation-delay: -6s;
-  background: rgba(201, 163, 77, 0.54);
+  background: rgba(212, 175, 55, 0.55);
 }
 
 @keyframes drift {

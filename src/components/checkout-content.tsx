@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useCart } from "@/components/cart-provider";
 import { Reveal } from "@/components/reveal";
-import { StripeBadge } from "@/components/stripe-badge";
+import { SquareBadge } from "@/components/square-badge";
 import { formatPrice, products, shippingMethods, siteConfig } from "@/data/site";
 import { trackBeginCheckout, trackPurchase } from "@/lib/analytics";
 import {
@@ -21,8 +21,8 @@ import {
 const checkoutTrustPoints = [
   {
     icon: LockKeyhole,
-    title: "Encrypted payment via Stripe",
-    body: "PCI-DSS compliant checkout. Your card details never touch CardSurvive.",
+    title: "Encrypted payment via Square",
+    body: "PCI-DSS compliant checkout. Your card details never touch PepLabs.",
   },
   {
     icon: ShieldCheck,
@@ -159,7 +159,7 @@ export function CheckoutContent() {
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[rgba(201,163,77,0.92)]">Checkout</p>
             <h1 className="display-title mt-5 max-w-4xl text-4xl text-white md:text-6xl">
-              Finalise your order with secure Stripe checkout.
+              Finalise your order with secure Square checkout.
             </h1>
             <p className="mt-5 max-w-3xl text-base leading-8 text-white/76 md:text-lg">
               Review quantities, confirm your subtotal, and continue to a secure payment session.
@@ -208,11 +208,11 @@ export function CheckoutContent() {
               <div className="mt-8 rounded-[1.75rem] border border-dashed border-black/12 bg-white/70 p-8 text-center">
                 <p className="text-lg font-semibold text-black">Your cart is empty.</p>
                 <p className="mt-3 text-sm leading-7 text-black/60">
-                  Add a protector from the products page to continue to checkout.
+                  Add a research peptide from the products page to continue to checkout.
                 </p>
                 <Link
                   href="/products"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+                  className="mt-6 inline-flex items-center gap-2 rounded-[10px] bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
                 >
                   Browse products
                   <ArrowRight className="h-4 w-4" />
@@ -259,12 +259,12 @@ export function CheckoutContent() {
                           </div>
 
                           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                            <div className="inline-flex items-center rounded-full border border-black/10 bg-[var(--highlight)] px-2 py-1">
+                            <div className="inline-flex items-center rounded-[10px] border border-black/10 bg-[var(--highlight)] px-2 py-1">
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
                                 aria-label={`Decrease ${item.name} quantity`}
-                                className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
+                                className="rounded-[10px] p-1.5 text-black/65 transition hover:bg-white"
                               >
                                 <Minus className="h-4 w-4" aria-hidden="true" />
                               </button>
@@ -273,7 +273,7 @@ export function CheckoutContent() {
                                 type="button"
                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                 aria-label={`Increase ${item.name} quantity`}
-                                className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
+                                className="rounded-[10px] p-1.5 text-black/65 transition hover:bg-white"
                               >
                                 <Plus className="h-4 w-4" aria-hidden="true" />
                               </button>
@@ -356,7 +356,7 @@ export function CheckoutContent() {
                 </div>
                 {itemsToUnlock !== null && itemsToUnlock > 0 ? (
                   <div className="mt-3 rounded-[1.3rem] border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.12)] px-5 py-3 text-sm font-medium text-[var(--brand-primary)]">
-                    Add {itemsToUnlock} more {itemsToUnlock === 1 ? "protector" : "protectors"} to unlock <span className="font-semibold">FREE standard post</span>.
+                    Add {itemsToUnlock} more {itemsToUnlock === 1 ? "vial" : "vials"} to unlock <span className="font-semibold">FREE standard post</span>.
                   </div>
                 ) : isFreeShipping ? (
                   <div className="mt-3 rounded-[1.3rem] border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-medium text-emerald-900">
@@ -401,14 +401,14 @@ export function CheckoutContent() {
               type="button"
               onClick={handleCheckout}
               disabled={items.length === 0 || status === "loading"}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:bg-black/30"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:bg-black/30"
             >
               {status === "loading" ? "Starting secure checkout..." : "Continue to secure checkout"}
               {status !== "loading" ? <Lock className="h-4 w-4" /> : null}
             </button>
 
             <div className="mt-3">
-              <StripeBadge size="sm" />
+              <SquareBadge size="sm" />
             </div>
 
             {error ? (
@@ -424,7 +424,7 @@ export function CheckoutContent() {
                   const Icon = point.icon;
                   return (
                     <div key={point.title} className="flex items-start gap-3">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[rgba(201,163,77,0.16)] text-[var(--gold-strong)]">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[rgba(201,163,77,0.16)] text-[var(--gold-strong)]">
                         <Icon className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">

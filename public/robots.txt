@@ -3,4 +3,4 @@ Allow: /
 Disallow: /checkout
 Disallow: /api/
 
-Sitemap: https://www.cardsurvive.com.au/sitemap.xml
+Sitemap: https://www.peplabsaus.com.au/sitemap.xml

@@ -14,7 +14,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("[CardSurvive error boundary]", error.message);
+    console.error("[PepLabs error boundary]", error.message);
   }, [error]);
 
   return (
@@ -39,14 +39,14 @@ export default function GlobalError({
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[var(--brand-primary)] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
             >
               <RotateCcw className="h-4 w-4" />
               Try again
             </button>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-black/15 bg-white/75 px-6 py-3 text-sm font-semibold text-black transition hover:-translate-y-0.5 hover:bg-white"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-black/15 bg-white/75 px-6 py-3 text-sm font-semibold text-black transition hover:-translate-y-0.5 hover:bg-white"
             >
               <Home className="h-4 w-4" />
               Back to home

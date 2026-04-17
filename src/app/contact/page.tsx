@@ -8,19 +8,19 @@ import { Reveal } from "@/components/reveal";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Contact Support for Fit, Orders and Wholesale",
+  title: "Contact Support — CoA, Orders and Bulk Research",
   description:
-    "Contact CardSurvive for slab fit guidance, order support, or wholesale enquiries, with collector-focused help and email-based response times.",
+    "Contact PepLabs for certificate of analysis questions, order support, or bulk research enquiries with Australian-based email support.",
   keywords: [
-    "contact CardSurvive",
-    "slab protector support",
-    "wholesale graded card supplies",
-    "order support Australia",
+    "contact PepLabs",
+    "research peptide support",
+    "peptide certificate of analysis",
+    "bulk research peptides Australia",
   ],
   openGraph: {
-    title: "Contact Support for Fit, Orders and Wholesale",
+    title: "Contact Support — CoA, Orders and Bulk Research",
     description:
-      "Reach CardSurvive for fit help, order questions, and wholesale supply enquiries.",
+      "Reach PepLabs for CoA questions, order support, and bulk research peptide enquiries.",
   },
 };
 
@@ -38,7 +38,7 @@ const contactCards = [
   {
     icon: MapPin,
     label: "Shipping scope",
-    value: `${siteConfig.shippingRegion}-first launch`,
+    value: `${siteConfig.shippingRegion}-wide dispatch`,
   },
   {
     icon: PhoneCall,
@@ -48,19 +48,19 @@ const contactCards = [
   {
     icon: Mail,
     label: "Best contact method",
-    value: "Email is fastest for fit and order support.",
+    value: "Email is fastest for CoA, purity, and order support.",
   },
   {
     icon: Clock3,
-    label: "Wholesale enquiries",
-    value: "Accepted for larger quantity orders.",
+    label: "Bulk research enquiries",
+    value: "Accepted for larger institutional and research-group orders.",
   },
 ];
 
 const contactGuides = [
-  "For fit questions, include your slab type (PSA, BGS, TAG, or CGC).",
+  "For product questions, include the peptide name and vial size you are reviewing.",
   "For order support, include your order number so we can help faster.",
-  "For wholesale enquiries, include expected quantity and delivery region.",
+  "For bulk research enquiries, include expected quantity and delivery region.",
 ];
 
 export default function ContactPage() {
@@ -73,22 +73,22 @@ export default function ContactPage() {
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[rgba(201,163,77,0.9)]">Contact</p>
               <h1 className="display-title mt-5 max-w-4xl text-4xl text-white md:text-6xl">
-                Get support that is built for collectors.
+                Get support built for research workflows.
               </h1>
               <p className="mt-5 max-w-3xl text-base leading-8 text-white/76 md:text-lg">
-                Need help with slab fit, order support, or wholesale supply? Send us a message and we will point you in the right direction.
+                Need help with certificates of analysis, order support, or bulk research supply? Send us a message and we will point you in the right direction.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href="mailto:support@cardsurvive.com.au"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--brand-primary)] transition hover:-translate-y-0.5"
+                  href="mailto:support@peplabsaus.com.au"
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-white px-6 py-3 text-sm font-semibold text-[var(--brand-primary)] transition hover:-translate-y-0.5"
                 >
                   Email support
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                  className="inline-flex items-center gap-2 rounded-[10px] border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
                 >
                   Browse products
                 </Link>
@@ -99,8 +99,8 @@ export default function ContactPage() {
               <div className="hidden lg:flex justify-end">
                 <div className="relative h-[220px] w-[220px] rounded-[2rem] border border-white/20 bg-white/10 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
                   <Image
-                    src="/cardsurvive-shield.png"
-                    alt="CardSurvive shield"
+                    src="/peplabs-mark.png"
+                    alt="PepLabs mark"
                     fill
                     sizes="220px"
                     className="object-contain p-6 drop-shadow-[0_20px_40px_rgba(0,0,0,0.32)]"

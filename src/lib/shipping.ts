@@ -1,4 +1,4 @@
-import { type ShippingMethod, shippingMethods, siteConfig } from "@/data/site";
+import { type ShippingMethod, shippingMethods } from "@/data/site";
 
 export type ShippingMethodId = ShippingMethod["id"];
 
@@ -6,7 +6,7 @@ export type ShippingMethodId = ShippingMethod["id"];
  * Returns the shipping method config for a given ID, defaulting to "normal".
  */
 export function getShippingMethod(id: ShippingMethodId): ShippingMethod {
-  return shippingMethods.find((m) => m.id === id) ?? shippingMethods[1];
+  return shippingMethods.find((m) => m.id === id) ?? shippingMethods[0];
 }
 
 /**
@@ -22,7 +22,7 @@ export function qualifiesForFreeShipping(
 
 /**
  * Returns the shipping amount (in AUD) for a given method and quantity.
- * Zero when the method is inherently free (pickup) or the free-shipping threshold is met.
+ * Zero when the free-shipping threshold is met.
  */
 export function calculateShippingAud(
   totalQuantity: number,

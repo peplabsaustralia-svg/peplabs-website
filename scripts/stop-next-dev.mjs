@@ -94,9 +94,9 @@ if (existsSync(lockFilePath)) {
 }
 
 if (matchingProcesses.length > 0) {
-  console.log(`Stopped ${stoppedCount} CardSurvive Next dev process${stoppedCount === 1 ? "" : "es"}.`);
+  console.log(`Stopped ${stoppedCount} PepLabs Next dev process${stoppedCount === 1 ? "" : "es"}.`);
 } else {
-  console.log("No CardSurvive Next dev processes were running.");
+  console.log("No PepLabs Next dev processes were running.");
 }
 
 if (existsSync(path.dirname(lockFilePath))) {

@@ -5,7 +5,7 @@ import { FormEvent, useState } from "react";
 export function NewsletterForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState(
-    "Join the list for launch notes, fit updates, and collector-focused product releases.",
+    "Get notified when new peptides are added and when fresh batches with CoAs arrive in stock.",
   );
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -39,7 +39,7 @@ export function NewsletterForm() {
         setStatusMessage(
           payload.mode === "development"
             ? "Signup captured in local dev mode. Add your email settings to enable real delivery."
-            : "You are on the list. We will send launch notes and collector updates by email.",
+            : "You are subscribed. We will email when new peptides and fresh batches come in.",
         );
         return;
       }
@@ -60,7 +60,7 @@ export function NewsletterForm() {
         <input
           type="email"
           name="email"
-          placeholder="Collector email"
+          placeholder="Your email"
           className="w-full bg-transparent text-sm text-black outline-none placeholder:text-black/35"
           required
         />
@@ -68,9 +68,9 @@ export function NewsletterForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full rounded-full bg-black px-4 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5"
+        className="w-full rounded-[10px] bg-black px-4 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5"
       >
-        {status === "submitting" ? "Joining..." : "Join the waitlist"}
+        {status === "submitting" ? "Subscribing..." : "Subscribe"}
       </button>
       <p aria-live="polite" className="text-sm leading-6 text-black/55">
         {statusMessage}

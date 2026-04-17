@@ -6,7 +6,7 @@ import { CheckoutContent } from "@/components/checkout-content";
 export const metadata: Metadata = {
   title: "Secure Checkout",
   description:
-    "Review your cart and continue to CardSurvive's secure Stripe checkout for Australian slab protector orders.",
+    "Review your cart and continue to PepLabs' secure Square checkout for Australian research peptide orders.",
   robots: {
     index: false,
     follow: false,
@@ -20,7 +20,7 @@ function CheckoutFallback() {
         <div className="page-shell">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[rgba(201,163,77,0.92)]">Checkout</p>
           <h1 className="display-title mt-5 max-w-4xl text-4xl text-white md:text-6xl">
-            Finalise your order with secure Stripe checkout.
+            Finalise your order with secure Square checkout.
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-white/76 md:text-lg">Loading checkout state...</p>
         </div>

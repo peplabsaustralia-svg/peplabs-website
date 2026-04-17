@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, X } from "lucide-react";
 
-import { StripeBadge } from "@/components/stripe-badge";
+import { SquareBadge } from "@/components/square-badge";
 import { formatPrice, products } from "@/data/site";
 import { useCart } from "@/components/cart-provider";
 import { trackViewCart } from "@/lib/analytics";
@@ -87,7 +87,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeCart}
                 aria-label="Close cart"
-                className="rounded-full border border-black/10 p-3 text-black/70 transition hover:bg-white"
+                className="rounded-[10px] border border-black/10 p-3 text-black/70 transition hover:bg-white"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -95,17 +95,17 @@ export function CartDrawer() {
 
             {items.length === 0 ? (
               <div className="mt-8 flex flex-1 flex-col items-center justify-center rounded-[2rem] border border-dashed border-black/12 bg-white/70 px-8 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--brand-primary)] text-white">
+                <div className="flex h-16 w-16 items-center justify-center rounded-[10px] bg-[var(--brand-primary)] text-white">
                   <ShoppingBag className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 text-xl font-semibold text-black">Your cart is empty</h3>
                 <p className="mt-3 max-w-sm text-sm leading-6 text-black/60">
-                  Add a slab protector to get started — buy 5 or more for free shipping Australia-wide.
+                  Add a research peptide to get started — buy 3 or more vials for free shipping Australia-wide.
                 </p>
                 <Link
                   href="/products"
                   onClick={closeCart}
-                  className="mt-6 rounded-full bg-[var(--brand-primary)] px-5 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5"
+                  className="mt-6 rounded-[10px] bg-[var(--brand-primary)] px-5 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5"
                 >
                   Browse products
                 </Link>
@@ -114,11 +114,11 @@ export function CartDrawer() {
               <>
                 {isFreeShipping ? (
                   <div className="mt-6 rounded-[1.3rem] border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
-                    Free standard post unlocked. Pickup and express also available at checkout.
+                    Free standard post unlocked. Express also available at checkout.
                   </div>
                 ) : (
                   <div className="mt-6 rounded-[1.3rem] border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.12)] px-4 py-3 text-sm font-medium text-[var(--brand-primary)]">
-                    Add {itemsToUnlock} more {itemsToUnlock === 1 ? "protector" : "protectors"} to unlock <span className="font-semibold">FREE standard post</span>. Pickup and express also available.
+                    Add {itemsToUnlock} more {itemsToUnlock === 1 ? "vial" : "vials"} to unlock <span className="font-semibold">FREE standard post</span>. Express also available.
                   </div>
                 )}
 
@@ -160,12 +160,12 @@ export function CartDrawer() {
                             </div>
 
                             <div className="mt-4 flex items-center justify-between gap-3">
-                              <div className="inline-flex items-center rounded-full border border-black/10 bg-[var(--highlight)] px-2 py-1">
+                              <div className="inline-flex items-center rounded-[10px] border border-black/10 bg-[var(--highlight)] px-2 py-1">
                                 <button
                                   type="button"
                                   onClick={() => updateQuantity(item.id, item.quantity - 1)}
                                   aria-label={`Decrease ${item.name} quantity`}
-                                  className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
+                                  className="rounded-[10px] p-1.5 text-black/65 transition hover:bg-white"
                                 >
                                   <Minus className="h-4 w-4" aria-hidden="true" />
                                 </button>
@@ -176,7 +176,7 @@ export function CartDrawer() {
                                   type="button"
                                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                   aria-label={`Increase ${item.name} quantity`}
-                                  className="rounded-full p-1.5 text-black/65 transition hover:bg-white"
+                                  className="rounded-[10px] p-1.5 text-black/65 transition hover:bg-white"
                                 >
                                   <Plus className="h-4 w-4" aria-hidden="true" />
                                 </button>
@@ -204,15 +204,15 @@ export function CartDrawer() {
                     <Link
                       href="/checkout"
                       onClick={closeCart}
-                      className="rounded-full bg-[var(--brand-primary)] px-5 py-3 text-center text-sm font-medium text-white transition hover:-translate-y-0.5"
+                      className="rounded-[10px] bg-[var(--brand-primary)] px-5 py-3 text-center text-sm font-medium text-white transition hover:-translate-y-0.5"
                     >
                       Go to checkout
                     </Link>
-                    <StripeBadge size="sm" />
+                    <SquareBadge size="sm" />
                     <button
                       type="button"
                       onClick={closeCart}
-                      className="rounded-full border border-black/10 px-5 py-3 text-sm font-medium text-black transition hover:bg-[var(--highlight)]"
+                      className="rounded-[10px] border border-black/10 px-5 py-3 text-sm font-medium text-black transition hover:bg-[var(--highlight)]"
                     >
                       Keep browsing
                     </button>

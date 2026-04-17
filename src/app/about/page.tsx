@@ -6,64 +6,70 @@ import { Reveal } from "@/components/reveal";
 import { aboutPrinciples } from "@/data/site";
 
 const brandFacts = [
-  { label: "Focus", value: "Premium slab protection" },
-  { label: "Built for", value: "PSA, BGS, TAG & CGC" },
-  { label: "Mission", value: "Protection without visual compromise" },
-  { label: "Standard", value: "Collector-grade finish" },
+  { label: "Focus", value: "Research-grade peptides" },
+  { label: "Built for", value: "Laboratory + research use" },
+  { label: "Mission", value: "Purity you can verify" },
+  { label: "Standard", value: "≥99% HPLC + CoA" },
 ];
 
-const blackLabelStandards = [
-  "Tight fit profile tuned by slab format",
-  "Clarity-first shell that keeps labels readable",
-  "Clean edges that suit shelf and cabinet display",
-  "Durability designed for regular handling",
+const qualityStandards = [
+  "Independent HPLC testing on every batch",
+  "Certificate of analysis issued with every order",
+  "Lyophilised and sealed under controlled conditions",
+  "Cold-chain insulated packaging for Australian dispatch",
 ];
 
 const trustNotes = [
-  "Australia-based collector-focused brand",
-  "Built around PSA, BGS, TAG & CGC compatibility",
-  "Premium visual finish without adding bulky feel",
+  "Australian supplier with Australian dispatch",
+  "Batch-traceable vials with printed batch numbers",
+  "Research-only labelling — no human or veterinary use claims",
 ];
 
 export const metadata: Metadata = {
-  title: "About CardSurvive | Premium Slab Protectors for PSA, BGS, TAG & CGC",
+  title: "About PepLabs | Research-Grade Peptides in Australia",
   description:
-    "Learn how CardSurvive creates premium graded card slab protectors for PSA, BGS, TAG, and CGC with a display-first finish, secure fit, and daily handling confidence.",
+    "Learn how PepLabs supplies research-grade peptides in Australia with ≥99% HPLC verified purity, batch-traceable certificates of analysis, and cold-chain dispatch. For laboratory and research use only.",
   keywords: [
-    "CardSurvive",
-    "slab protector",
-    "graded card protection",
-    "PSA slab protector",
-    "BGS slab protector",
-    "TAG CGC protector",
-    "trading card protection Australia",
+    "PepLabs",
+    "research peptides",
+    "peptide supplier Australia",
+    "HPLC verified peptides",
+    "certificate of analysis peptides",
   ],
 };
 
 export default function AboutPage() {
   return (
     <>
-      <section className="relative min-h-[66vh] w-full overflow-hidden md:min-h-[78vh]">
-        <Image
-          src="/cardsurvive-blacklabel-slab-with-action.png"
-          alt="CardSurvive black label slab protector hero banner"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-left"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[rgba(8,28,52,0.8)] via-[rgba(8,28,52,0.58)] to-[rgba(8,28,52,0.2)]" />
+      <section className="relative min-h-[66vh] w-full overflow-hidden bg-[linear-gradient(135deg,#000000_0%,#141414_48%,#0a0a0a_100%)] md:min-h-[78vh]">
+        <div className="absolute -top-32 left-[-10rem] h-[32rem] w-[32rem] rounded-full bg-[rgba(212,175,55,0.22)] blur-3xl" />
+        <div className="absolute bottom-[-10rem] right-[-8rem] h-[28rem] w-[28rem] rounded-full bg-[rgba(212,175,55,0.16)] blur-3xl" />
+        <div className="absolute inset-y-0 right-0 hidden w-1/2 bg-[radial-gradient(circle_at_65%_50%,rgba(212,175,55,0.14),transparent_60%)] md:block" />
 
         <div className="relative z-10 flex min-h-[66vh] items-center md:min-h-[78vh]">
-          <div className="page-shell py-14 md:py-24">
+          <div className="page-shell grid gap-10 py-14 md:grid-cols-[1.1fr_0.9fr] md:items-center md:py-24">
             <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[rgba(201,163,77,0.92)]">About</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[rgba(212,175,55,0.95)]">About</p>
               <h1 className="display-title mt-5 max-w-4xl text-4xl text-white md:text-6xl">
-                CardSurvive was built for collectors who refuse to choose between protection and presentation.
+                PepLabs was built for researchers who refuse to compromise on purity or paperwork.
               </h1>
               <p className="mt-6 max-w-3xl text-base leading-8 text-white/78 md:text-lg">
-                From first prototype to final finish, the goal has stayed the same: create premium slab protectors that feel secure in hand, clean on display, and reliable in everyday collector life.
+                From batch testing to sealed vial, the goal stays the same: supply research peptides that arrive verified, lyophilised, and ready to log into a clean research workflow.
               </p>
+            </Reveal>
+
+            <Reveal delay={0.12}>
+              <div className="relative mx-auto hidden h-[440px] w-[300px] md:block">
+                <div className="absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.28),transparent_68%)]" />
+                <Image
+                  src="/peplabs-nad-plus-1000mg.png"
+                  alt="PepLabs NAD+ 1000mg research peptide vial"
+                  fill
+                  priority
+                  sizes="300px"
+                  className="relative object-contain drop-shadow-[0_40px_80px_rgba(212,175,55,0.3)]"
+                />
+              </div>
             </Reveal>
           </div>
         </div>
@@ -75,21 +81,21 @@ export default function AboutPage() {
             <div className="glass-panel p-8 md:p-10">
               <p className="section-kicker">Brand story</p>
               <h2 className="display-title mt-4 text-4xl text-black md:text-5xl">
-                Designed by collectors who wanted premium slab protection that still looks like a premium collection.
+                Designed by a team who wanted a research peptide supplier that behaved like a lab.
               </h2>
               <div className="mt-6 space-y-4 text-base leading-8 text-black/62">
                 <p>
-                  CardSurvive started with one frustration: most graded card protectors either looked cheap on display or felt unreliable in real handling. For collectors investing in PSA, BGS, TAG, and CGC slabs, that trade-off never made sense.
+                  PepLabs started with one frustration: most research peptide suppliers shipped unlabelled vials without clear batch data. For researchers trying to run clean in-vitro work, that lack of paperwork made reproducibility harder than it needed to be.
                 </p>
                 <p>
-                  We built Black Label around a simple principle: protection should upgrade confidence without downgrading presentation. The slab should still feel like the hero, just safer in every setting from shelf to shipment prep.
+                  We built the PepLabs standard around one principle: if a vial leaves our facility, it leaves with verified purity data, a batch number, and a certificate of analysis. Products are labelled and sold strictly for laboratory and research use only.
                 </p>
               </div>
 
               <div className="mt-6 rounded-[1.5rem] border border-black/10 bg-white/72 p-5">
-                <p className="text-xs uppercase tracking-[0.26em] text-black/45">Black Label Standard</p>
+                <p className="text-xs uppercase tracking-[0.26em] text-black/45">PepLabs Standard</p>
                 <div className="mt-4 space-y-3 text-sm text-black/66">
-                  {blackLabelStandards.map((item) => (
+                  {qualityStandards.map((item) => (
                     <div key={item} className="flex items-start gap-3">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold-strong)]" />
                       <span>{item}</span>
@@ -101,7 +107,7 @@ export default function AboutPage() {
               <div className="mt-6 rounded-[1.5rem] border border-black/8 bg-[rgba(255,251,244,0.85)] p-5 md:p-6">
                 <Quote className="h-5 w-5 text-[var(--gold-strong)]" />
                 <p className="mt-3 text-base leading-8 text-black/70">
-                  &ldquo;Collectors spend years building cards worth protecting. We think their protectors should look and feel like they belong in that same collection.&rdquo;
+                  &ldquo;Researchers shouldn&rsquo;t have to chase CoAs or guess at purity. Every PepLabs vial ships with the paperwork already attached.&rdquo;
                 </p>
               </div>
 
@@ -135,12 +141,12 @@ export default function AboutPage() {
       <section className="page-shell pb-24 md:pb-32">
         <Reveal>
           <div className="rounded-[2rem] border border-black/10 bg-[linear-gradient(135deg,rgba(255,251,244,0.96),rgba(233,241,252,0.76))] p-8 md:p-10">
-            <p className="section-kicker">Why collectors switch</p>
+            <p className="section-kicker">Why researchers switch</p>
             <h2 className="display-title mt-4 max-w-3xl text-4xl text-black md:text-5xl">
-              Confidence in hand. Confidence on display.
+              Confidence in the vial. Confidence in the paperwork.
             </h2>
             <p className="mt-5 max-w-3xl text-base leading-8 text-black/62">
-              CardSurvive is designed for collectors who want premium slab protection that feels intentional, looks clean, and performs through daily handling.
+              PepLabs is designed for Australian research teams who want verified peptides with clear batch records — not unlabelled vials from unverified sources.
             </p>
 
             <div className="mt-7 grid gap-3 md:grid-cols-3">

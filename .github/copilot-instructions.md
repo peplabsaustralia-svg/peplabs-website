@@ -2,7 +2,7 @@
 Created .github/copilot-instructions.md in the project root.
 
 - [x] Clarify Project Requirements
-	Confirmed a Next.js storefront for CardSurvive with a minimal premium look, Home / Products / About / FAQ / Contact pages, animations, AUD pricing, placeholders for missing assets and copy, and Stripe-ready checkout.
+	Confirmed a Next.js storefront for PepLabs with a minimal premium look, Home / Products / About / FAQ / Contact pages, animations, AUD pricing, placeholders for missing assets and copy, and Stripe-ready checkout.
 
 - [x] Scaffold the Project
 	Manually scaffolded the Next.js project in the current workspace after create-next-app rejected the uppercase folder name for npm package generation.

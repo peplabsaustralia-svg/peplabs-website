@@ -3,10 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
+  FlaskConical,
   Layers3,
   ShieldCheck,
-  Sparkles,
-  SunMedium,
+  Snowflake,
 } from "lucide-react";
 
 import { ProductCard } from "@/components/product-card";
@@ -19,135 +19,122 @@ import {
   siteConfig,
 } from "@/data/site";
 
-const icons = [ShieldCheck, SunMedium, Sparkles, Layers3];
+const icons = [ShieldCheck, FlaskConical, Snowflake, Layers3];
 
 export const metadata: Metadata = {
-  title: "Premium Slab Protectors for PSA, BGS, TAG & CGC",
+  title: "Research-Grade Peptides in Australia — Retatrutide, Tesamorelin, NAD+, TB-500, GHK-Cu",
   description:
-    "Shop CardSurvive slab protectors in AUD for PSA, BGS, TAG, and CGC collections with premium clarity, secure fit, and display-first protection.",
+    "Shop PepLabs research peptides in AUD with ≥99% HPLC verified purity, certificates of analysis, cold-chain dispatch, and Square-secured checkout. For laboratory and research use only.",
   keywords: [
-    "CardSurvive",
-    "graded card slab protectors",
-    "PSA protector Australia",
-    "BGS protector",
-    "TAG CGC protector",
+    "PepLabs",
+    "research peptides Australia",
+    "Retatrutide Australia",
+    "Tesamorelin Australia",
+    "NAD+ Australia",
+    "TB-500 Australia",
+    "GHK-Cu Australia",
   ],
   openGraph: {
-    title: "Premium Slab Protectors for PSA, BGS, TAG & CGC",
+    title: "Research-Grade Peptides in Australia — PepLabs",
     description:
-      "Explore CardSurvive slab protection built for collectors who want secure fit, premium presentation, and straightforward checkout.",
+      "Explore PepLabs research peptides with HPLC-verified purity, batch-traceable CoAs, and cold-chain Australia-wide dispatch.",
   },
+};
+
+const heroBanner = {
+  src: "/peplabs-hero-banner.webp",
+  alt: "PepLabs Australia research peptide lineup — Retatrutide, BPC-157, TB-500, GHK-Cu, Tesamorelin, NAD+, MOTS-c, KPV, Klow",
 };
 
 export default function Home() {
   return (
     <>
-      <section className="overflow-hidden bg-[var(--brand-primary)] md:hidden">
-        <div className="page-shell pt-[20px] pb-0 text-center">
-          <div className="mx-auto max-w-sm">
+      {/* HERO */}
+      <section className="relative w-full overflow-hidden">
+        {/* Base gradient: dark (left) → gold (far right) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to right, #030303 0%, #050403 40%, #0d0a05 62%, #1f1608 78%, #4a360f 90%, #a8791a 100%)",
+          }}
+        />
+
+        {/* Banner image — full-bleed, right-anchored */}
+        <div className="absolute inset-0">
+          <Image
+            src={heroBanner.src}
+            alt={heroBanner.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[78%_center] md:object-[72%_center]"
+            style={{
+              maskImage:
+                "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 35%, rgba(0,0,0,0.75) 58%, #000 75%)",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 35%, rgba(0,0,0,0.75) 58%, #000 75%)",
+            }}
+          />
+        </div>
+
+        {/* Readability overlay for left-side text */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.65) 42%, rgba(0,0,0,0.3) 62%, transparent 78%, rgba(212,175,55,0.12) 100%)",
+          }}
+        />
+
+        {/* Subtle gold glow — pushed further right */}
+        <div
+          aria-hidden="true"
+          className="absolute -right-48 top-1/2 h-[42rem] w-[42rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.28),transparent_68%)]"
+        />
+
+        <div className="page-shell relative z-10 flex min-h-[78vh] items-center py-20 md:min-h-[88vh] md:py-24">
+          <div className="w-full max-w-2xl">
             <Reveal>
-              <p className="section-kicker text-[rgba(201,163,77,0.92)]">{siteConfig.tagline}</p>
-              <h1 className="display-title mt-4 text-[2.65rem] leading-[0.94] text-white">
-                Ultimate <span className="accent-word">protection</span> for the slabs worth protecting.
+              <p className="section-kicker text-[rgba(212,175,55,0.95)]">{siteConfig.tagline}</p>
+              <h1 className="display-title mt-5 text-[2.65rem] leading-[0.96] text-white md:text-6xl xl:text-7xl">
+                Research-grade <span className="accent-word">peptides</span> with purity you can verify.
               </h1>
-              <p className="mt-5 text-[0.98rem] leading-7 text-white/84">
-                Premium slab protection for PSA, Beckett, TAG, and CGC collectors who want clarity without compromise.
+              <p className="mt-6 max-w-xl text-[0.98rem] leading-7 text-white/80 md:text-lg md:leading-8">
+                {siteConfig.summary}
               </p>
 
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[rgba(201,163,77,0.5)] bg-[rgba(201,163,77,0.16)] px-4 py-2 text-xs font-semibold text-[rgba(201,163,77,0.95)]">
-                <span>🚚 Buy 5+ · FREE shipping Australia-wide</span>
+              <div className="mt-6 inline-flex items-center gap-2 rounded-[10px] border border-[rgba(212,175,55,0.55)] bg-[rgba(212,175,55,0.14)] px-4 py-2 text-xs font-semibold text-[rgba(234,200,90,1)] md:px-5 md:py-2.5 md:text-sm">
+                <span>🧪 Buy 3 or more vials · FREE shipping Australia-wide</span>
               </div>
 
-              <div className="relative z-10 mt-5 flex flex-col gap-3">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/products"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--brand-primary)] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition hover:-translate-y-0.5"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-[var(--gold)] px-6 py-3 text-sm font-semibold text-black shadow-[0_14px_36px_rgba(0,0,0,0.5)] transition hover:-translate-y-0.5"
                 >
-                  Shop now
+                  Shop peptides
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/about"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-white/20 bg-white/5 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/10"
                 >
-                  Our story
+                  About PepLabs
                 </Link>
               </div>
+
+              <div className="mt-10 hidden grid-cols-2 gap-5 md:grid xl:grid-cols-4">
+                {launchStats.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="text-lg font-semibold text-white">{stat.value}</p>
+                    <p className="mt-0.5 text-xs uppercase tracking-[0.24em] text-white/45">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
             </Reveal>
-          </div>
-        </div>
-
-        <div className="relative -mt-[7.5rem] min-h-[64vh] w-full overflow-hidden">
-          <Image
-            src="/hero-banner.png"
-            alt=""
-            fill
-            priority
-            fetchPriority="high"
-            sizes="100vw"
-            quality={75}
-            className="object-cover object-[80%_20%]"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--brand-primary)_0%,rgba(15,51,88,0.78)_8%,rgba(15,51,88,0.34)_16%,rgba(15,51,88,0.08)_28%,rgba(15,51,88,0.04)_72%,rgba(15,51,88,0.32)_100%)]" />
-        </div>
-      </section>
-
-      {/* Full-width hero banner */}
-      <section className="relative hidden min-h-[92vh] w-full overflow-hidden md:block">
-        <Image
-          src="/hero-banner.png"
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          quality={75}
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,28,52,0.8)_0%,rgba(8,28,52,0.5)_48%,rgba(8,28,52,0.18)_100%)]" />
-
-        <div className="relative z-10 flex h-full min-h-[92vh] items-start">
-          <div className="page-shell pt-[4.5rem] pb-24 md:pt-20 lg:pt-24">
-            <div className="max-w-2xl">
-              <Reveal>
-                <p className="section-kicker text-[rgba(201,163,77,0.92)]">{siteConfig.tagline}</p>
-                <h1 className="display-title mt-5 text-4xl text-white md:text-6xl xl:text-7xl">
-                  Ultimate <span className="accent-word">protection</span> for the slabs worth keeping pristine.
-                </h1>
-                <p className="mt-6 max-w-xl text-base leading-8 text-white/85 md:text-lg">
-                  {siteConfig.summary}
-                </p>
-
-                <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[rgba(201,163,77,0.5)] bg-[rgba(201,163,77,0.16)] px-5 py-2.5 text-sm font-semibold text-[rgba(201,163,77,0.95)]">
-                  <span>🚚 Buy 5 or more · FREE shipping Australia-wide</span>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link
-                    href="/products"
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--brand-primary)] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition hover:-translate-y-0.5"
-                  >
-                    Shop now
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    href="/about"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
-                  >
-                    Our story
-                  </Link>
-                </div>
-
-                <div className="mt-10 hidden md:grid md:grid-cols-2 md:gap-5 xl:flex xl:flex-wrap xl:gap-8">
-                  {launchStats.map((stat) => (
-                    <div key={stat.label}>
-                      <p className="text-xl font-semibold text-white">{stat.value}</p>
-                      <p className="mt-0.5 text-xs uppercase tracking-[0.24em] text-white/50">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
           </div>
         </div>
       </section>
@@ -155,9 +142,9 @@ export default function Home() {
       <section className="page-shell pt-20 pb-20 md:pt-28 md:pb-28">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center md:mx-0 md:text-left">
-            <p className="section-kicker">Why CardSurvive</p>
+            <p className="section-kicker">Why PepLabs</p>
             <h2 className="display-title mt-4 text-4xl text-black md:text-5xl">
-              Protection engineered to feel as premium as the card inside it.
+              Peptides that arrive with the paperwork researchers expect.
             </h2>
           </div>
         </Reveal>
@@ -168,7 +155,7 @@ export default function Home() {
             const Icon = icons[index % icons.length];
             return (
               <div key={promise.title} className="flex items-start gap-4 py-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[rgba(255,248,236,0.9)] text-[var(--gold-strong)]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[rgba(212,175,55,0.14)] text-[var(--gold-strong)]">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
@@ -188,7 +175,7 @@ export default function Home() {
             return (
               <Reveal key={promise.title} delay={index * 0.06}>
                 <div className="glass-panel h-full p-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[rgba(255,248,236,0.9)] text-[var(--gold-strong)] shadow-[0_14px_36px_rgba(10,39,66,0.08)]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[rgba(212,175,55,0.14)] text-[var(--gold-strong)] shadow-[0_14px_36px_rgba(0,0,0,0.08)]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 text-xl font-semibold text-black">{promise.title}</h3>
@@ -204,20 +191,20 @@ export default function Home() {
         <Reveal>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="text-center md:text-left">
-              <p className="section-kicker">Products selection</p>
+              <p className="section-kicker">Research lineup</p>
               <h2 className="display-title mt-4 text-4xl text-black md:text-5xl">
-                Choose your slab protector
+                Choose your research peptide
               </h2>
             </div>
             <Link href="/products" className="mx-auto text-sm font-medium text-black/65 transition hover:text-black md:mx-0">
-              View the full products page
+              View the full catalogue
             </Link>
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-6 xl:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {products.map((product, index) => (
-            <Reveal key={product.id} delay={index * 0.08}>
+            <Reveal key={product.id} delay={index * 0.06} className="h-full">
               <ProductCard product={product} />
             </Reveal>
           ))}
@@ -227,9 +214,9 @@ export default function Home() {
       <section className="page-shell pb-24 md:pb-32">
         <Reveal>
           <div className="glass-panel p-8 md:p-10">
-            <p className="section-kicker">Collector priorities</p>
+            <p className="section-kicker">Researcher priorities</p>
             <h2 className="display-title mt-4 text-4xl text-black md:text-5xl">
-              Built around what serious collectors actually care about.
+              Built around what serious research workflows actually need.
             </h2>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {collectorHighlights.map((item) => (
@@ -243,29 +230,30 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="relative overflow-hidden bg-[linear-gradient(120deg,var(--brand-primary),var(--brand-primary-strong))] py-20 md:py-24">
-        <div className="page-shell">
+      <section className="relative overflow-hidden bg-[linear-gradient(130deg,#000000,#141414)] py-20 md:py-24">
+        <div className="absolute -top-24 right-[-8rem] h-72 w-72 rounded-full bg-[rgba(212,175,55,0.22)] blur-3xl" />
+        <div className="page-shell relative z-10">
           <Reveal>
-            <p className="text-center text-xs font-semibold uppercase tracking-[0.32em] text-[rgba(201,163,77,0.9)] md:text-left">
-              Ready to lock in your slabs?
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.32em] text-[rgba(212,175,55,0.95)] md:text-left">
+              Ready to stock your bench?
             </p>
             <h2 className="display-title mx-auto mt-4 max-w-3xl text-center text-4xl text-white md:mx-0 md:text-left md:text-5xl">
-              Premium protection. Zero guesswork.
+              Verified purity. Zero guesswork.
             </h2>
-            <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-8 text-white/85 md:mx-0 md:text-left">
-              Pick your slab format, add to cart, and secure your collection with the same display-first finish trusted by serious collectors.
+            <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-8 text-white/78 md:mx-0 md:text-left">
+              Pick your research peptide, add to cart, and order with confidence from an Australian supplier that ships every vial with a certificate of analysis.
             </p>
 
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center md:items-start md:justify-start">
               <Link
                 href="/products"
-                className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[var(--brand-primary)] transition hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center rounded-[10px] bg-[var(--gold)] px-6 py-3 text-sm font-semibold text-black transition hover:-translate-y-0.5"
               >
-                Browse products
+                Browse peptides
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                className="inline-flex items-center justify-center rounded-[10px] border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Contact us
               </Link>

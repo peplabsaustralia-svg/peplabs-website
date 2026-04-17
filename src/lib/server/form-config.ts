@@ -11,8 +11,8 @@ export function getEmailDeliveryConfig(options: {
   if (!from || !to) {
     if (process.env.NODE_ENV !== "production") {
       return {
-        from: `${options.label} Dev <dev@cardsurvive.local>`,
-        to: "dev@cardsurvive.local",
+        from: `${options.label} Dev <dev@peplabs.local>`,
+        to: "dev@peplabs.local",
         mode: "development",
       };
     }

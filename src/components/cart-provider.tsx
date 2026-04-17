@@ -23,7 +23,7 @@ type CartContextValue = {
   closeCart: () => void;
 };
 
-const STORAGE_KEY = "cardsurvive-cart";
+const STORAGE_KEY = "peplabs-cart";
 
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 

@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     from: config.from,
     to: config.to,
     replyTo: data.email,
-    subject: `[CardSurvive Newsletter] ${data.email}`,
+    subject: `[PepLabs Newsletter] ${data.email}`,
     text: [
       "New newsletter signup",
       "",

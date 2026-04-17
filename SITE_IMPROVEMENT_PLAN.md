@@ -1,4 +1,4 @@
-# CardSurvive Site Improvement Plan
+# PepLabs Site Improvement Plan
 
 ## How We Will Work Through This
 
@@ -220,7 +220,7 @@
 	- Removed custom tint/filter styling so payment trust marks use a consistent official badge presentation.
 	- Validation: `npm run lint` and `npm run build` pass.
 - 2026-04-02: Task 6 completed (local dev workflow stability).
-	- Added `scripts/stop-next-dev.mjs` to stop matching CardSurvive `next dev` processes and clear the local Next dev lock file.
+	- Added `scripts/stop-next-dev.mjs` to stop matching PepLabs `next dev` processes and clear the local Next dev lock file.
 	- Added `npm run dev:stop` and `npm run dev:restart` scripts in `package.json`.
 	- Documented the recovery workflow in `README.md` so stale local dev processes can be cleared quickly.
 	- Validation: `npm run dev:stop`, `npm run lint`, and `npm run build` pass.

@@ -62,10 +62,10 @@ export function ContactForm() {
 
   return (
     <form className="rounded-[2rem] border border-black/12 bg-white/92 p-5 shadow-[0_24px_64px_rgba(10,39,66,0.1)] md:p-8" onSubmit={handleSubmit}>
-      <p className="section-kicker">Contact CardSurvive</p>
+      <p className="section-kicker">Contact PepLabs</p>
       <h2 className="display-title mt-4 text-3xl text-black md:text-4xl">Tell us what you need</h2>
       <p className="mt-4 max-w-2xl text-sm leading-7 text-black/72 md:text-base">
-        Use this form for product fit questions, wholesale enquiries, and order support.
+        Use this form for peptide and CoA questions, bulk research enquiries, and order support.
       </p>
 
       <div className="mt-6 grid gap-3 md:grid-cols-2 md:gap-4">
@@ -97,9 +97,9 @@ export function ContactForm() {
             <option value="" disabled>
               What do you need help with?
             </option>
-            <option value="fit">Product fit question</option>
+            <option value="product">Product / purity question</option>
             <option value="order">Order support</option>
-            <option value="wholesale">Wholesale enquiry</option>
+            <option value="wholesale">Bulk research enquiry</option>
             <option value="other">Other</option>
           </select>
         </div>
@@ -115,7 +115,7 @@ export function ContactForm() {
           <input
             type="text"
             name="slabType"
-            placeholder="Slab type (optional)"
+            placeholder="Peptide / product code (optional)"
             className="w-full bg-transparent text-sm text-black outline-none placeholder:text-black/50"
           />
         </div>
@@ -132,7 +132,7 @@ export function ContactForm() {
           <textarea
             name="message"
             rows={6}
-            placeholder="Tell CardSurvive what you need. Use this for product questions, wholesale interest, or launch support."
+            placeholder="Tell PepLabs what you need. Use this for product questions, bulk research interest, or order support."
             className="w-full resize-none bg-transparent text-sm text-black outline-none placeholder:text-black/50"
             required
           />
@@ -142,7 +142,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="min-h-12 w-full rounded-full bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:w-auto"
+          className="min-h-12 w-full rounded-[10px] bg-[var(--brand-primary)] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 sm:w-auto"
         >
           {status === "submitting" ? "Sending..." : "Send message"}
         </button>

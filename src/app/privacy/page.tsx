@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | CardSurvive",
+  title: "Privacy Policy | PepLabs",
   description:
-    "How CardSurvive handles personal information in line with Australian privacy principles.",
+    "How PepLabs handles personal information in line with Australian privacy principles.",
 };
 
 export default function PrivacyPage() {
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-5 max-w-3xl text-base leading-8 text-black/65">
-          This policy explains how CardSurvive collects, uses, stores, and discloses personal
+          This policy explains how PepLabs collects, uses, stores, and discloses personal
           information when you visit our website, place an order, contact support, or join our
           mailing list. We aim to manage personal information in line with the Privacy Act 1988
           (Cth) and the Australian Privacy Principles (APPs).
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           <div>
             <h2 className="text-xl font-semibold text-black">1. Who we are and scope</h2>
             <p className="mt-3 text-sm leading-7 text-black/62 md:text-base">
-              This Privacy Policy applies to CardSurvive and personal information collected through
+              This Privacy Policy applies to PepLabs and personal information collected through
               our website and customer support channels. It does not apply to third-party websites or
               services that we link to or integrate with.
             </p>
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
               data (such as browser, device, and page interaction information).
             </p>
             <p className="mt-3 text-sm leading-7 text-black/62 md:text-base">
-              Payment card data is handled by our payment processor, Stripe. We do not store full card
+              Payment card data is handled by our payment processor, Square. We do not store full card
               numbers, CVV codes, or complete payment credentials on our servers.
             </p>
           </div>

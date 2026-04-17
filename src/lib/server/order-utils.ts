@@ -30,17 +30,17 @@ type OrderEmailData = {
 // --- Order reference generation --------------------------------------------------
 
 /**
- * Generate a deterministic, human-friendly order reference from a Stripe session.
- * Format: CS-YYMMDD-XXXX (e.g. CS-260410-A3F7).
- * Deterministic: the same session ID and timestamp always produce the same reference.
+ * Generate a deterministic, human-friendly order reference from a payment / order ID.
+ * Format: PL-YYMMDD-XXXX (e.g. PL-260410-A3F7).
+ * Deterministic: the same source ID and timestamp always produce the same reference.
  */
-export function generateOrderReference(sessionId: string, createdTimestamp: number): string {
+export function generateOrderReference(sourceId: string, createdTimestamp: number): string {
   const date = new Date(createdTimestamp * 1000);
   const yy = String(date.getFullYear()).slice(-2);
   const mm = String(date.getMonth() + 1).padStart(2, "0");
   const dd = String(date.getDate()).padStart(2, "0");
 
-  const suffix = sessionId.slice(-8);
+  const suffix = sourceId.slice(-8);
   let hash = 0;
 
   for (let i = 0; i < suffix.length; i++) {
@@ -49,7 +49,7 @@ export function generateOrderReference(sessionId: string, createdTimestamp: numb
 
   const hex = hash.toString(16).toUpperCase().padStart(4, "0").slice(-4);
 
-  return `CS-${yy}${mm}${dd}-${hex}`;
+  return `PL-${yy}${mm}${dd}-${hex}`;
 }
 
 // --- Formatting helpers ----------------------------------------------------------
@@ -84,8 +84,8 @@ function extractGst(cents: number): number {
 }
 
 /**
- * Build a clean single-line shipping address from Stripe's address fields.
- * Handles the case where Stripe/Stripe Link crams the full address into line1,
+ * Build a clean single-line shipping address from the payment processor's address fields.
+ * Handles the case where the processor crams the full address into line1,
  * which would otherwise cause duplication with city/state/postcode.
  */
 export function formatAddress(address: OrderAddress): string {
@@ -97,7 +97,7 @@ export function formatAddress(address: OrderAddress): string {
   const postalStr = (postalCode ?? "").trim();
   const countryStr = (country ?? "").trim();
 
-  // Detect if line1 already contains city / state / postal (Stripe Link quirk).
+  // Detect if line1 already contains city / state / postal (some processors do this).
   const line1HasCity = cityStr.length > 0 && line1Str.toLowerCase().includes(cityStr.toLowerCase());
   const line1HasState = stateStr.length > 0 && line1Str.toLowerCase().includes(stateStr.toLowerCase());
   const line1HasPostal = postalStr.length > 0 && line1Str.includes(postalStr);
@@ -191,7 +191,7 @@ function calculateTotals(data: OrderEmailData): OrderTotals {
 
 function buildPlainTextLineItems(items: OrderItem[]): string {
   if (items.length === 0) {
-    return "  (Item details unavailable — refer to your Stripe receipt for a full breakdown.)";
+    return "  (Item details unavailable — refer to your Square receipt for a full breakdown.)";
   }
 
   return items
@@ -206,7 +206,7 @@ export function buildCustomerEmailText(data: OrderEmailData): string {
   return [
     `Tax Invoice — Order ${data.reference}`,
     "",
-    "Thanks for your order with CardSurvive.",
+    "Thanks for your order with PepLabs.",
     "",
     `Order reference: ${data.reference}`,
     `Date: ${formatDate(data.orderDate)}`,
@@ -228,9 +228,9 @@ export function buildCustomerEmailText(data: OrderEmailData): string {
     `Seller: ${siteConfig.legalEntity}`,
     `ABN: ${siteConfig.abn}`,
     "",
-    "If you have any questions, reply to this email or contact support@cardsurvive.com.au.",
+    `If you have any questions, reply to this email or contact ${siteConfig.supportEmail}.`,
     "",
-    "— CardSurvive",
+    "— PepLabs",
   ].join("\n");
 }
 
@@ -261,20 +261,20 @@ export function buildOwnerNotificationText(data: OrderEmailData & { customerEmai
 
 // --- HTML builders ---------------------------------------------------------------
 
-const BRAND_NAVY = "#0f3358";
-const BRAND_NAVY_DARK = "#0a2642";
-const BRAND_GOLD = "#c9a34d";
+const BRAND_NAVY = "#0a0a0a";
+const BRAND_NAVY_DARK = "#000000";
+const BRAND_GOLD = "#d4af37";
 const BRAND_GOLD_DARK = "#a77920";
 const BRAND_CREAM = "#f6f1e3";
-const BORDER_COLOR = "rgba(15, 51, 88, 0.12)";
-const TEXT_MUTED = "rgba(15, 51, 88, 0.62)";
+const BORDER_COLOR = "rgba(10, 10, 10, 0.12)";
+const TEXT_MUTED = "rgba(10, 10, 10, 0.62)";
 
 function buildLineItemsHtml(items: OrderItem[]): string {
   if (items.length === 0) {
     return `
       <tr>
         <td colspan="3" style="padding:16px;text-align:center;color:${TEXT_MUTED};font-size:14px;">
-          Item details unavailable — refer to your Stripe receipt for a full breakdown.
+          Item details unavailable — refer to your Square receipt for a full breakdown.
         </td>
       </tr>`;
   }
@@ -360,10 +360,10 @@ function buildEmailShell(args: {
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table;">
                   <tr>
                     <td style="vertical-align:middle;padding-right:14px;">
-                      <img src="${escapeHtml(siteConfig.websiteUrl)}/cardsurvive-shield.png" alt="" width="56" height="56" style="display:block;width:56px;height:56px;" />
+                      <img src="${escapeHtml(siteConfig.websiteUrl)}/peplabs-mark.png" alt="" width="56" height="56" style="display:block;width:56px;height:56px;" />
                     </td>
-                    <td style="vertical-align:middle;">
-                      <img src="${escapeHtml(siteConfig.websiteUrl)}/cardsurvive-logo-text-only-navy.png" alt="CardSurvive" height="40" style="display:block;height:40px;width:auto;" />
+                    <td style="vertical-align:middle;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:-0.01em;color:${BRAND_NAVY};">
+                      Pep<span style="color:${BRAND_GOLD_DARK};">Labs</span>
                     </td>
                   </tr>
                 </table>
@@ -428,8 +428,8 @@ export function buildCustomerEmailHtml(data: OrderEmailData): string {
 
   const bodyHtml = `
     <p style="margin:0 0 16px 0;font-size:16px;line-height:1.6;color:#0a0a0a;">
-      Thanks for your order, <strong>${escapeHtml(data.shippingName.split(" ")[0] || "collector")}</strong>.
-      We're getting your CardSurvive protector ready to ship.
+      Thanks for your order, <strong>${escapeHtml(data.shippingName.split(" ")[0] || "researcher")}</strong>.
+      We&rsquo;re getting your PepLabs vials ready to ship.
     </p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;padding:16px 20px;background:${BRAND_CREAM};border-radius:14px;">
@@ -466,11 +466,11 @@ export function buildCustomerEmailHtml(data: OrderEmailData): string {
     </div>
 
     <div style="margin-top:28px;text-align:center;">
-      <a href="${escapeHtml(siteConfig.websiteUrl)}/products" style="display:inline-block;background:${BRAND_NAVY};color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:999px;font-size:14px;font-weight:600;">Browse more protectors</a>
+      <a href="${escapeHtml(siteConfig.websiteUrl)}/products" style="display:inline-block;background:${BRAND_NAVY};color:#ffffff;text-decoration:none;padding:14px 28px;border-radius:10px;font-size:14px;font-weight:600;">Browse more peptides</a>
     </div>`;
 
   return buildEmailShell({
-    preheader: `Your CardSurvive order ${data.reference} is confirmed.`,
+    preheader: `Your PepLabs order ${data.reference} is confirmed.`,
     heading: "Your order is confirmed.",
     subheading: "Tax Invoice",
     bodyHtml,

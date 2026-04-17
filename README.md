@@ -1,14 +1,14 @@
-# CardSurvive Storefront
+# PepLabs Storefront
 
-Premium Next.js storefront for CardSurvive, built around a minimal acrylic-inspired visual language with animated sections, AUD pricing, a local cart, and a Stripe-ready checkout handoff.
+Premium Next.js storefront for PepLabs Australia — research-grade peptides with HPLC-verified purity, AUD pricing, a local cart, and Square hosted checkout.
 
 ## What is included
 
 - Home, Products, About, FAQ, Contact, and Checkout pages
 - Responsive premium UI with motion-driven reveals
 - Local cart state with a slide-in cart drawer
-- Stripe checkout route ready for real keys
-- Placeholder prompts for unfinished copy, product renders, reviews, and support details
+- Square Payment Links checkout with webhook-driven email confirmation
+- Resend-backed transactional email (orders, contact form, newsletter signups)
 
 ## Stack
 
@@ -16,27 +16,18 @@ Premium Next.js storefront for CardSurvive, built around a minimal acrylic-inspi
 - TypeScript
 - Tailwind CSS v4
 - Framer Motion
-- Stripe
+- Square (Payment Links + Orders + Webhooks)
+- Resend (transactional email)
 
 ## Run locally
 
-1. Install dependencies:
+1. Install dependencies (the Square SDK is new — run `npm install` after pulling the Square migration):
 
 ```bash
 npm install
 ```
 
-2. Create a local environment file from `.env.example` and add your values:
-
-```bash
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-STRIPE_SECRET_KEY=your_stripe_secret_key
-RESEND_API_KEY=your_resend_api_key
-CONTACT_FROM_EMAIL=CardSurvive <contact@yourdomain.com>
-CONTACT_TO_EMAIL=support@yourdomain.com
-NEWSLETTER_FROM_EMAIL=CardSurvive <newsletter@yourdomain.com>
-NEWSLETTER_TO_EMAIL=support@yourdomain.com
-```
+2. Copy `.env.example` to `.env.local` and fill in values.
 
 3. Start the dev server:
 
@@ -44,7 +35,7 @@ NEWSLETTER_TO_EMAIL=support@yourdomain.com
 npm run dev
 ```
 
-If a previous CardSurvive Next dev process is still hanging around, stop it and restart cleanly:
+If a previous PepLabs Next dev process is still hanging around:
 
 ```bash
 npm run dev:stop
@@ -57,42 +48,46 @@ npm run dev:restart
 npm run build
 ```
 
-## Local dev recovery
-
-This repo includes a small recovery script for the case where `npm run dev` fails because an earlier CardSurvive `next dev` process or lock file is still present.
-
-- `npm run dev:stop` stops matching CardSurvive Next dev processes and clears the local `.next/dev/lock` file.
-- `npm run dev:restart` runs the stop step, clears `.next`, and starts the dev server again.
-- If port `3000` is already being used by another app, Next.js will automatically fall back to the next available port (for example `3001`).
-
 ## Content editing
 
-- Main site copy, product data, FAQ content, and placeholder prompts live in `src/data/site.ts`.
-- Brand layout, motion, cart UI, and shared page components live in `src/components`.
-- The Stripe handoff route lives in `src/app/api/checkout/route.ts`.
+- Site copy, product data, FAQ, and shipping methods: `src/data/site.ts`
+- Shared components: `src/components`
+- Checkout API: `src/app/api/checkout/route.ts`
+- Square webhook: `src/app/api/webhooks/square/route.ts`
 
-## Placeholder note
+## Square setup
 
-The site intentionally uses placeholder prompts instead of fabricated testimonials, support details, or final imagery. Replace those prompts with production content before launch.
+The checkout button works once these env vars are set:
 
-## Stripe setup
+- `SQUARE_ACCESS_TOKEN` — from your Square app's Credentials tab
+- `SQUARE_LOCATION_ID` — the location receiving orders
+- `SQUARE_ENVIRONMENT` — `sandbox` or `production`
+- `SQUARE_WEBHOOK_SIGNATURE_KEY` — from the webhook subscription (Dashboard → Webhooks)
+- `NEXT_PUBLIC_SITE_URL` — used for signature verification and redirect URLs
 
-The checkout button will work once `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_SITE_URL` are configured. Without those variables, the checkout page fails gracefully with a setup message instead of a broken redirect.
+Without these the checkout page fails gracefully with a setup message.
 
-## Contact delivery setup
+### Webhook endpoint
 
-The contact form posts to `POST /api/contact` and sends email through Resend when these variables are set:
+Subscribe to `payment.updated` at:
+
+```
+POST https://your-domain.example/api/webhooks/square
+```
+
+The route verifies `x-square-hmacsha256-signature` against the raw body. Only `payment.updated` events with `status === "COMPLETED"` trigger the confirmation email.
+
+## Email delivery setup
+
+Orders, contact form, and newsletter all deliver through Resend:
 
 - `RESEND_API_KEY`
-- `CONTACT_FROM_EMAIL`
-- `CONTACT_TO_EMAIL`
+- `ORDER_FROM_EMAIL` / `ORDER_NOTIFICATION_EMAIL`
+- `CONTACT_FROM_EMAIL` / `CONTACT_TO_EMAIL`
+- `NEWSLETTER_FROM_EMAIL` / `NEWSLETTER_TO_EMAIL`
 
-## Newsletter delivery setup
+Backend modules live in `src/lib/server/` so contact, newsletter, and order emails share the same validation and delivery pipeline.
 
-The newsletter form posts to `POST /api/newsletter` and uses the same shared backend modules with these variables:
+## Go-live
 
-- `RESEND_API_KEY`
-- `NEWSLETTER_FROM_EMAIL`
-- `NEWSLETTER_TO_EMAIL`
-
-The backend implementation is intentionally split into reusable modules under `src/lib/server/` so contact and newsletter submissions follow the same validation and delivery pattern.
+See [`GO_LIVE.md`](GO_LIVE.md) for the production-readiness checklist.

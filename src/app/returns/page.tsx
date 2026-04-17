@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Returns and Refunds | CardSurvive",
+  title: "Returns and Refunds | PepLabs",
   description:
-    "Returns, refunds, and exchange policy with Australian Consumer Law rights for CardSurvive customers.",
+    "Returns, refunds, and exchange policy with Australian Consumer Law rights for PepLabs customers.",
 };
 
 export default function ReturnsPage() {

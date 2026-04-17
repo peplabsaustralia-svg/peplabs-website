@@ -16,7 +16,7 @@ export async function sendEmailViaResend(request: EmailDeliveryRequest): Promise
 
   if (!apiKey) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[CardSurvive dev email fallback]", request);
+      console.info("[PepLabs dev email fallback]", request);
       return { ok: true, mode: "development" };
     }
 

@@ -46,7 +46,7 @@ export default async function ProductDetailPage({ params }: Props) {
   return (
     <>
       <ProductViewTracker product={product} />
-      <section className="relative overflow-hidden bg-[linear-gradient(135deg,var(--brand-primary),#1d4f7f)]">
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,var(--brand-primary),#1f1f1f)]">
         <div className="absolute -top-20 right-[-8rem] h-72 w-72 rounded-full bg-[rgba(201,163,77,0.25)] blur-3xl" />
         <div className="absolute -bottom-24 left-[-7rem] h-72 w-72 rounded-full bg-[rgba(255,255,255,0.12)] blur-3xl" />
 
@@ -72,10 +72,10 @@ export default async function ProductDetailPage({ params }: Props) {
                 </h1>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white">
+                  <span className="rounded-[10px] border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white">
                     {product.fit}
                   </span>
-                  <span className="rounded-full border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.16)] px-4 py-2 text-sm font-semibold text-white">
+                  <span className="rounded-[10px] border border-[rgba(201,163,77,0.38)] bg-[rgba(201,163,77,0.16)] px-4 py-2 text-sm font-semibold text-white">
                     {formatPrice(product.price)}
                   </span>
                 </div>
@@ -111,7 +111,7 @@ export default async function ProductDetailPage({ params }: Props) {
           <div className="glass-panel p-8 md:p-10">
             <p className="section-kicker">Details</p>
             <h2 className="display-title mt-4 text-3xl text-black md:text-4xl">
-              What makes this protector stand out.
+              What makes this vial stand out.
             </h2>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -127,7 +127,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="flex items-start gap-3 rounded-[1.3rem] border border-black/8 bg-[rgba(255,251,244,0.85)] p-4">
                 <Ruler className="mt-0.5 h-5 w-5 shrink-0 text-[var(--gold-strong)]" />
                 <div>
-                  <p className="text-sm font-semibold text-black">Dimensions</p>
+                  <p className="text-sm font-semibold text-black">Vial details</p>
                   <p className="mt-1 text-sm leading-7 text-black/62">{product.dimensions}</p>
                 </div>
               </div>
@@ -156,24 +156,24 @@ export default async function ProductDetailPage({ params }: Props) {
         <div className="page-shell">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[rgba(201,163,77,0.92)]">
-              Collector-ready
+              Bench-ready
             </p>
             <h2 className="display-title mt-4 max-w-3xl text-4xl text-white md:text-5xl">
-              Browse the full protector lineup.
+              Browse the full PepLabs catalogue.
             </h2>
             <p className="mt-5 max-w-3xl text-base leading-8 text-white/76">
-              Find the right fit for every slab in your collection.
+              Find the right vial for every research workflow — all HPLC-verified and CoA-backed.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/products"
-                className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--brand-primary)] transition hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center rounded-[10px] bg-white px-6 py-3 text-sm font-semibold text-[var(--brand-primary)] transition hover:-translate-y-0.5"
               >
-                Browse other protectors
+                Browse other peptides
               </Link>
               <Link
                 href="/checkout"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
               >
                 Go to checkout
                 <ArrowRight className="h-4 w-4" />

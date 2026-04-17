@@ -1,5 +1,5 @@
 {
-  "name": "cardsurvive",
+  "name": "peplabs",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -18,7 +18,7 @@
     "next": "^16.2.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "stripe": "^18.4.0"
+    "square": "^39.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",

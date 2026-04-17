@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Serif, Manrope } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 
 import "./globals.css";
@@ -11,38 +11,43 @@ import { CartProvider } from "@/components/cart-provider";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 
-const bodyFont = Manrope({
+const bodyFont = Inter({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
 });
 
-const headingFont = Bricolage_Grotesque({
+const headingFont = Fraunces({
   subsets: ["latin"],
   variable: "--font-heading",
+  display: "swap",
+  axes: ["opsz", "SOFT"],
 });
 
-const accentFont = Instrument_Serif({
+const accentFont = Fraunces({
   subsets: ["latin"],
-  weight: "400",
+  style: "italic",
   variable: "--font-accent",
+  display: "swap",
+  axes: ["opsz", "SOFT"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "CardSurvive | Ultimate Protection for Your Graded Cards",
-    template: "%s | CardSurvive",
+    default: "PepLabs | Research-Grade Peptides, Australia",
+    template: "%s | PepLabs",
   },
   description:
-    "Minimal premium storefront for CardSurvive slab protectors with AUD pricing, animation-rich product storytelling, and Stripe-ready checkout.",
+    "PepLabs is an Australian supplier of research-grade peptides with ≥99% HPLC verified purity, certificates of analysis, cold-chain dispatch, and Square-secured checkout. For laboratory and research use only.",
   icons: {
-    icon: "/cardsurvive-shield.png",
-    shortcut: "/cardsurvive-shield.png",
-    apple: "/cardsurvive-shield.png",
+    icon: "/peplabs-mark.png",
+    shortcut: "/peplabs-mark.png",
+    apple: "/peplabs-mark.png",
   },
   openGraph: {
-    title: "CardSurvive",
+    title: "PepLabs",
     description:
-      "Premium slab protection built for collectors who care about safety, clarity, and display quality.",
+      "Research-grade peptides with verified purity, certificates of analysis, and cold-chain dispatch across Australia.",
     type: "website",
   },
 };
