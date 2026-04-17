@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { ApiError, Client, Environment } from "square";
+import { Client, Environment } from "square";
 
 import { products } from "@/data/site";
 import { type ShippingMethodId, calculateShippingAud, getShippingMethod } from "@/lib/shipping";
@@ -143,22 +143,46 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[checkout] Square error:", error);
 
-    if (error instanceof ApiError) {
-      const squareErrors = error.result?.errors ?? [];
-      const details = squareErrors
-        .map((e) => `${e.category}/${e.code}${e.field ? ` @${e.field}` : ""}: ${e.detail ?? ""}`)
-        .join("; ");
-      console.error("[checkout] Square API details:", JSON.stringify(squareErrors, null, 2));
-      return NextResponse.json(
-        {
-          error: `Square checkout failed: ${details || error.message}`,
-          squareErrors,
-        },
-        { status: 502 },
-      );
+    // Try extracting Square error details — the SDK throws ApiError in some
+    // versions but may throw a generic Error with a `result`/`body` in others.
+    // Just duck-type our way to anything that looks like a Square error list.
+    type SquareErr = { category?: string; code?: string; detail?: string; field?: string };
+    let squareErrors: SquareErr[] = [];
+
+    if (error && typeof error === "object") {
+      const anyErr = error as {
+        result?: { errors?: SquareErr[] };
+        body?: unknown;
+        errors?: SquareErr[];
+      };
+      if (anyErr.result?.errors?.length) {
+        squareErrors = anyErr.result.errors;
+      } else if (Array.isArray(anyErr.errors) && anyErr.errors.length) {
+        squareErrors = anyErr.errors;
+      } else if (typeof anyErr.body === "string") {
+        try {
+          const parsed = JSON.parse(anyErr.body) as { errors?: SquareErr[] };
+          if (parsed.errors) squareErrors = parsed.errors;
+        } catch {
+          /* fall through */
+        }
+      }
     }
 
-    const message = error instanceof Error ? error.message : "Unknown Square error.";
-    return NextResponse.json({ error: `Square checkout failed: ${message}` }, { status: 502 });
+    const details = squareErrors
+      .map((e) => `${e.category ?? "?"}/${e.code ?? "?"}${e.field ? ` @${e.field}` : ""}: ${e.detail ?? ""}`)
+      .join("; ");
+
+    console.error(
+      "[checkout] Square details:",
+      JSON.stringify({ squareErrors, errorShape: Object.keys(error as object) }, null, 2),
+    );
+
+    const baseMessage =
+      details || (error instanceof Error ? error.message : "Unknown Square error.");
+    return NextResponse.json(
+      { error: `Square checkout failed: ${baseMessage}`, squareErrors },
+      { status: 502 },
+    );
   }
 }
