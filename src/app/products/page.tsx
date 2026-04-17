@@ -180,7 +180,7 @@ const tissueTable = {
     },
     {
       label: "Price (AUD)",
-      values: ["AUD $89.99", "AUD $89.99", "AUD $129.99", "AUD $89.99", "AUD $199.99"],
+      values: ["AUD $119.99", "AUD $119.99", "AUD $129.99", "AUD $89.99", "AUD $199.99"],
     },
   ],
 };

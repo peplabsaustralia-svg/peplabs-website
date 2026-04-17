@@ -202,7 +202,7 @@ export const products: Product[] = [
   {
     id: "tb-500-10mg",
     name: "TB-500 10mg",
-    price: 89.99,
+    price: 119.99,
     fit: "10mg lyophilised vial",
     description:
       "TB-500 is the 17-residue acetylated actin-binding fragment of thymosin β-4 (~1,889 Da). Widely referenced in published in-vitro and animal-model research on wound healing, tendon and ligament repair, and cardiac remodelling. Supplied as a 10mg lyophilised research vial.",
@@ -223,7 +223,7 @@ export const products: Product[] = [
   {
     id: "bpc-157-10mg",
     name: "BPC-157 10mg",
-    price: 89.99,
+    price: 119.99,
     fit: "10mg lyophilised vial",
     description:
       "BPC-157 (\"body protection compound\") is a 15-residue stable gastric pentadecapeptide (~1,419 Da) heavily cited in rodent research on gastrointestinal mucosal healing, tendon and ligament repair, and angiogenesis. Notable in the literature for unusual acid stability. Supplied as a 10mg lyophilised research vial.",
