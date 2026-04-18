@@ -1,9 +1,18 @@
 /**
- * Client-side GA4 event helpers.
+ * Client-side analytics event helpers.
  *
- * All functions are no-ops when running server-side or when gtag isn't loaded
- * (e.g. NEXT_PUBLIC_GA_ID unset). Safe to call from anywhere in client code.
+ * Analytics have been removed from this site — these functions are now
+ * permanent no-ops. The file is kept as a typed stub so existing call sites
+ * in components remain compilable without edits.
  */
+
+declare global {
+  interface Window {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    gtag?: (...args: any[]) => void;
+    dataLayer?: unknown[];
+  }
+}
 
 type GtagItem = {
   item_id: string;

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
-import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 
-import { Analytics } from "@/components/analytics";
 import { AnnouncementBanner } from "@/components/announcement-banner";
 import { CartDrawer } from "@/components/cart-drawer";
 import { CartProvider } from "@/components/cart-provider";
@@ -60,8 +58,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${bodyFont.variable} ${headingFont.variable} ${accentFont.variable}`}>
-        <Analytics />
-        <VercelAnalytics />
         <CartProvider>
           <div className="relative flex min-h-screen flex-col overflow-hidden">
             <div className="floating-orb orb-one" />
